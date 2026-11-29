@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { cn } from "@/lib/utils";
+import { usePrivateAreaClass } from "@/lib/analytics";
 
 import { Button } from "@/components/ui/button";
 import { XIcon } from "lucide-react";
@@ -44,6 +45,7 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
 }) {
+  const privateArea = usePrivateAreaClass();
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -51,6 +53,7 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-[var(--gui-space-s)] rounded-[var(--gui-radius-m)] border-0 bg-popover p-[var(--gui-space-l)] font-ui text-[length:var(--gui-text-s)] leading-[var(--gui-leading-s)] text-popover-foreground shadow-[var(--gui-shadow-m)] outline-none [animation-duration:var(--gui-motion-large)] sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-[var(--gui-scale-enter)] data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-[var(--gui-scale-enter)]",
+          privateArea,
           className,
         )}
         {...props}

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import { cn } from "@/lib/utils";
+import { usePrivateAreaClass } from "@/lib/analytics";
 
 import { Button } from "@/components/ui/button";
 
@@ -38,6 +39,7 @@ function AlertDialogContent({
 }: AlertDialogPrimitive.Popup.Props & {
   size?: "default" | "sm";
 }) {
+  const privateArea = usePrivateAreaClass();
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -46,6 +48,7 @@ function AlertDialogContent({
         data-size={size}
         className={cn(
           "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-[var(--gui-space-s)] rounded-[var(--gui-radius-m)] border-0 bg-popover p-[var(--gui-space-l)] font-ui text-popover-foreground shadow-[var(--gui-shadow-m)] outline-none [animation-duration:var(--gui-motion-large)] data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-[var(--gui-scale-enter)] data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-[var(--gui-scale-enter)]",
+          privateArea,
           className,
         )}
         {...props}

@@ -26,3 +26,13 @@ Connect the deployed app (https://doroboty-ai-candidate-project-contribution.ver
 - On the production address: opened `/#/` and clicked „Zobacz oferty”. The browser sent two batches to `https://eu.i.posthog.com/e/`.
 - PostHog "Default project" (HogQL over the last hour) shows `$pageview` at `/#/` (17:23:52 UTC) and `$autocapture` click with `$el_text` „Zobacz oferty” (17:23:56 UTC).
 - Not checked: the private-area exclusion on production (covered by the local browser journey only); RELEASE_SMOKE_CHECK.md walk-through.
+
+## Session recording (2026-11-29)
+
+Requested by the product owner after the first release (supersedes the earlier "no session replay" decision).
+
+- `session_recording` with `maskAllInputs: true` and `blockClass: "ph-no-capture"`: the private areas already excluded from click capture appear as blank placeholders; console logs and performance/network capture are off (the project default `capture_performance_opt_in: true` is overridden in code). Removed `advanced_disable_flags`, which would also block the remote config that starts recordings.
+- PostHog project: session recording switched on, authorized domain limited to the production address.
+- Privacy page (PUB-09) and SYS-12 describe recordings.
+- Found in production events: two clicks on „Zamknij podgląd” inside a `/app` preview dialog were captured (no text, no persona data) because Base UI dialogs render in a portal outside `<main>`. Fixed before enabling recordings: `usePrivateAreaClass()` adds `ph-no-capture` to Dialog, AlertDialog and Select popups on private routes; the browser journey asserts it on the settings reset dialog.
+- `./scripts/verify` passed: 43 unit tests, 39 Chromium journeys.

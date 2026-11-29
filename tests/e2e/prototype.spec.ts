@@ -1063,4 +1063,9 @@ test("analytics click capture skips private areas but keeps the public test butt
   await expect(page.locator("main")).toHaveClass(/ph-no-capture/);
   await expect(page.locator(".workspace-label")).toHaveClass(/ph-no-capture/);
   await expect(page.locator(".topbar a")).toHaveClass(/ph-no-capture/);
+  // Dialogs render in a portal outside <main>, so they carry the marker themselves.
+  await page.goto("/#/app/settings");
+  await page.getByRole("button", { name: "Resetuj scenariusz" }).click();
+  await expect(page.getByRole("alertdialog")).toHaveClass(/ph-no-capture/);
+  await page.keyboard.press("Escape");
 });

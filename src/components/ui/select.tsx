@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cn } from "@/lib/utils";
+import { usePrivateAreaClass } from "@/lib/analytics";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 
 const Select = SelectPrimitive.Root;
@@ -67,6 +68,7 @@ function SelectContent({
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
   >) {
+  const privateArea = usePrivateAreaClass();
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -82,6 +84,7 @@ function SelectContent({
           data-align-trigger={alignItemWithTrigger}
           className={cn(
             "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-[var(--gui-radius-s)] border-0 bg-popover p-[var(--gui-space-xxs)] font-ui text-popover-foreground shadow-[var(--gui-shadow-m)] outline-none [animation-duration:var(--gui-motion-small)] data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-[var(--gui-scale-enter)] data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-[var(--gui-scale-enter)]",
+            privateArea,
             className,
           )}
           {...props}
