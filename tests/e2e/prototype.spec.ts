@@ -11,7 +11,7 @@ async function application(page: Page) {
   await choose(page, "Anna Kowalska");
   await page.goto("/#/aplikuj/ai-product-manager");
   await page
-    .getByLabel("Dlaczego pasujesz do tej roli?")
+    .getByRole("textbox", { name: "Dlaczego pasujesz do tej roli?" })
     .fill(
       "Zaprojektowałam proces automatyzacji i przeprowadziłam badania użytkowników. Wynik: krótszy czas obsługi zgłoszeń o 30%.",
     );
@@ -63,8 +63,16 @@ for (const [name, filename] of [
       "_blank",
     );
     await page
-      .getByLabel("Dlaczego pasujesz do tej roli?")
+      .getByRole("textbox", { name: "Dlaczego pasujesz do tej roli?" })
       .fill("Mam doświadczenie w rozwoju produktów i automatyzacji obsługi zgłoszeń.");
+    // This offer has employer questions (contribution card): a project and both answers are required.
+    await page.getByRole("radio").first().check();
+    await page
+      .getByLabel(/1\. Skąd wiesz/)
+      .fill("Sprawdzałem w rejestrze zgłoszeń, ile z nich korzystało z podpowiedzi.");
+    await page
+      .getByLabel(/2\. Który krok/)
+      .fill("Zmieniłem krok przypisywania zgłoszeń: wcześniej ręcznie, potem z podpowiedzią.");
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Wyślij aplikację", exact: true }).click();
     await page.getByRole("link", { name: "AI Operations Specialist", exact: true }).click();
@@ -117,7 +125,7 @@ test("published job → saved offer/draft → submitted application → employer
   await page.getByRole("link", { name: "Product Designer do automatyzacji", exact: true }).click();
   await page.getByRole("button", { name: "Zapisz ofertę", exact: true }).click();
   await page.getByRole("link", { name: "Aplikuj", exact: true }).click();
-  const answer = page.getByLabel("Dlaczego pasujesz do tej roli?");
+  const answer = page.getByRole("textbox", { name: "Dlaczego pasujesz do tej roli?" });
   const draftAnswer =
     "Przeprowadziłam badania z użytkownikami i wdrożyłam automatyzację. Czas obsługi skrócił się o 30%.";
   await expect(page.getByLabel("Twoje notatki do aplikacji (opcjonalnie)")).toHaveCount(0);
@@ -319,7 +327,7 @@ test("application submission explains short answers and missing approval without
 }) => {
   await choose(page, "Anna Kowalska");
   await page.goto("/#/aplikuj/ai-product-manager");
-  const answer = page.getByLabel("Dlaczego pasujesz do tej roli?");
+  const answer = page.getByRole("textbox", { name: "Dlaczego pasujesz do tej roli?" });
   const send = page.getByRole("button", { name: "Wyślij aplikację", exact: true });
   await answer.fill("krótka odpowiedź");
   await page.getByRole("checkbox").check();
@@ -368,7 +376,7 @@ for (const width of [1440, 375]) {
     await page.goto(`/#/aplikuj/${job.slug}`);
     await page.reload();
     const form = page.locator("main form");
-    const answer = page.getByLabel("Dlaczego pasujesz do tej roli?");
+    const answer = page.getByRole("textbox", { name: "Dlaczego pasujesz do tej roli?" });
     await expect(answer).toHaveValue(draft.answer);
     await expect(form.getByRole("textbox")).toHaveCount(1);
     await expect(page.getByLabel("Twoje notatki do aplikacji (opcjonalnie)")).toHaveCount(0);
@@ -389,6 +397,11 @@ for (const width of [1440, 375]) {
       ),
     ).toBe(true);
     await answer.focus();
+    // The dictation button sits directly below the answer field, so it comes next in tab order.
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("button", { name: "Nagranie głosowe: Dlaczego pasujesz do tej roli?" }),
+    ).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("checkbox")).toBeFocused();
     await page.keyboard.press("Tab");
@@ -397,6 +410,7 @@ for (const width of [1440, 375]) {
     await expect(page.getByRole("button", { name: "Zapisz szkic", exact: true })).toBeFocused();
     const editedAnswer = "Moja poprawiona odpowiedź opisuje doświadczenie potrzebne w tej roli.";
     await answer.fill(editedAnswer);
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
@@ -418,7 +432,9 @@ for (const width of [1440, 375]) {
       fullPage: true,
     });
     await answer.focus();
+    await page.keyboard.press("Tab"); // dictation button
     await page.keyboard.press("Tab");
+    await expect(page.getByRole("checkbox")).toBeFocused();
     await page.keyboard.press("Space");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
@@ -810,7 +826,7 @@ for (const width of [1280, 390]) {
     await expect(offer).toContainText("BrightLabs");
     await expect(offer).toContainText("Hybrydowo");
     const form = page.getByRole("form", { name: "Twoja aplikacja", exact: true });
-    const answer = form.getByLabel("Dlaczego pasujesz do tej roli?");
+    const answer = form.getByRole("textbox", { name: "Dlaczego pasujesz do tej roli?" });
     const text = "Prowadziłam badania i wdrożenie automatyzacji obsługi zgłoszeń w produkcie B2B.";
     await answer.fill(text);
     await form.getByRole("checkbox").check();
@@ -845,7 +861,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.emulateMedia({ reducedMotion });
     await choose(page, "Anna Kowalska");
     await page.goto("/#/aplikuj/ai-product-manager");
-    const answer = page.getByLabel("Dlaczego pasujesz do tej roli?");
+    const answer = page.getByRole("textbox", { name: "Dlaczego pasujesz do tej roli?" });
     await answer.fill("krótko");
     await page.getByRole("button", { name: "Wyślij aplikację", exact: true }).click();
     await expect(
@@ -1006,6 +1022,8 @@ test("prototype strip is on public and workspace pages and leads to the privacy 
   }
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/#/oferty");
+  // Full load: after an in-app route change the shell deliberately moves focus to <main>.
+  await page.reload();
   await expect(strip).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.keyboard.press("Tab");

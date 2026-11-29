@@ -55,7 +55,7 @@ test("recruiter reviews a test offer from Moje oferty → Aplikacje and the faci
   await expect(firstCard).toContainText("Status aplikacji");
 
   // Legend dialog is named, closes with Escape and restores focus.
-  const legend = page.getByRole("button", { name: "Pytania i kryteria" });
+  const legend = page.getByRole("button", { name: "Pytania i kryteria", exact: true });
   await legend.click();
   await expect(page.getByRole("dialog", { name: "Pytania i kryteria" })).toContainText(
     dataset.questions[0],
@@ -65,7 +65,7 @@ test("recruiter reviews a test offer from Moje oferty → Aplikacje and the faci
 
   // "Tylko spełnia" filter, chip removal focuses the results heading.
   await page
-    .getByRole("group", { name: /pokaż tylko tych, którzy spełniają/ })
+    .getByRole("group", { name: /pokaż tylko tych, którzy spełniają/i })
     .getByRole("checkbox", { name: "Sposób sprawdzenia użycia" })
     .click();
   const expected = cardApps.filter((a) => a.evaluations.usage_check.met).length;
@@ -128,7 +128,7 @@ test("recruiter reviews a test offer from Moje oferty → Aplikacje and the faci
 
   // Facilitator results reveal the hidden decision.
   await choose(page, "Prowadzący");
-  await page.getByRole("link", { name: "Test karty wkładu" }).click();
+  await page.getByRole("link", { name: "Test karty wkładu", exact: true }).click();
   const results = page.locator("section").filter({ hasText: cardJob.title }).last();
   await expect(results).toContainText("10 z 10");
   await expect(results).toContainText("1 z 3");
@@ -183,7 +183,9 @@ test("old saves gain offer questions; candidate project → answers → facilita
   await page
     .getByLabel(/2\. Który krok/)
     .fill("Zmieniłam krok przypisywania, przed 4 min, po 1,5.");
-  await page.getByLabel("Dlaczego pasujesz do tej roli?").fill("Prowadziłam podobną zmianę.");
+  await page
+    .getByRole("textbox", { name: "Dlaczego pasujesz do tej roli?" })
+    .fill("Prowadziłam podobną zmianę.");
   await page.getByRole("checkbox", { name: "Zatwierdzam treść i przesłanie aplikacji" }).check();
   await page.getByRole("button", { name: "Wyślij aplikację" }).click();
   await expect(page).toHaveURL(/aplikacje\?wyslano=1/);
@@ -191,9 +193,9 @@ test("old saves gain offer questions; candidate project → answers → facilita
   await choose(page, "Prowadzący");
   await page.goto("/#/app/case/karta-wkladu");
   await page.getByRole("link", { name: "Oceń: Anna Kowalska" }).click();
+  // Each criterion is its own region named by its heading; the page section contains all of them.
   await page
-    .locator("section")
-    .filter({ has: page.getByRole("heading", { name: "Sposób sprawdzenia użycia" }) })
+    .getByRole("region", { name: "Sposób sprawdzenia użycia", exact: true })
     .getByRole("button", { name: "Spełnia", exact: true })
     .click();
 
@@ -206,7 +208,7 @@ test("old saves gain offer questions; candidate project → answers → facilita
     .click();
   await expect(page.getByRole("dialog").locator("mark")).toHaveText(evidence);
   await page.keyboard.press("Escape");
-  await page.getByRole("link", { name: "Anna Kowalska" }).click();
+  await page.getByRole("link", { name: "Anna Kowalska", exact: true }).click();
   await expect(page.getByRole("tab", { name: "Karta projektu" })).toHaveAttribute(
     "aria-selected",
     "true",
