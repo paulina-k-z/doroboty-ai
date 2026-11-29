@@ -1,5 +1,6 @@
 import { Component, createRef, type ReactNode } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { SUPPORT_FORM_URL } from "./support";
 
 type Props = { children: ReactNode };
 type State = { failed: boolean };
@@ -48,6 +49,14 @@ export class ErrorBoundary extends Component<Props, State> {
             Strona główna
           </a>
         </div>
+        <p>
+          Jeśli błąd się powtarza,{" "}
+          <a className="underline" href={SUPPORT_FORM_URL} target="_blank" rel="noreferrer">
+            zgłoś problem
+            <span className="sr-only"> (otwiera się w nowej karcie)</span>
+          </a>
+          . Nie wpisuj w zgłoszeniu prawdziwych danych osobowych.
+        </p>
       </section>
     );
   }

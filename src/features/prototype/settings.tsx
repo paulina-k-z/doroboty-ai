@@ -4,6 +4,7 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { usePrototype } from "./store";
 import { serializeState, MAX_IMPORT_BYTES } from "./storage";
 import { PageTitle } from "./shell";
+import { SUPPORT_FORM_URL } from "./support";
 
 export function downloadText(name: string, text: string, type = "application/json") {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -132,6 +133,15 @@ export function PrivacyPage() {
           Wyjątek: nagranie głosowe przy polach odpowiedzi korzysta z rozpoznawania mowy wbudowanego
           w przeglądarkę. W Chrome nagranie przetwarza usługa Google. Jeśli nie chcesz tego, wpisz
           tekst ręcznie.
+        </p>
+        <p>
+          Problem z prototypem możesz{" "}
+          <a className="underline" href={SUPPORT_FORM_URL} target="_blank" rel="noreferrer">
+            zgłosić przez formularz
+            <span className="sr-only"> (otwiera się w nowej karcie)</span>
+          </a>
+          . Formularz działa w Google Forms, a jego treść widzi osoba prowadząca prototyp. Nie
+          wpisuj w nim prawdziwych danych osobowych; kontakt zwrotny jest opcjonalny.
         </p>
         <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane

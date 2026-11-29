@@ -33,3 +33,7 @@ Run on 2026-11-29, branch `feat/karta-wkladu`, on top of commit cdcc07a (not com
   - Role workspace (employer `/#/app/oferty`): first attempt placed the strip under the fixed sidebar (text hidden). Moved it into the content column; now its text aligns with the topbar (268 / 240 / 20 / 20px at 1280 / 850 / 390 / 320), below the mobile header on phones, no overflow.
 - Manual, dev server with a temporary throw (removed afterwards; `grep TEMP-VERIFY` empty): route error → recovery screen inside the shell with strip and header; navigating to `/#/oferty` recovers. Root error → standalone recovery screen focused on its H1; "Strona główna" reloads to `/#/` and the app renders normally.
 - Not verified: visual comparison against the kit catalog on port 8952 (no reference strip/recovery anatomy exists beyond C17 and the notice role), screen readers, CI.
+
+## Follow-up: problem-report channel (2026-11-29)
+
+The product owner reacts to incidents by e-mail but does not want a private address on the site. Chosen channel: a Google Form owned by the product owner (`src/features/prototype/support.ts`). Linked from the public footer ("Zgłoś problem", new tab), the error recovery screen and the privacy page, which says the form runs on Google Forms and its content is visible to the owner. The form opened publicly without sign-in when checked (title "DoRoboty.ai - zgłoś problem z prototypem"); its settings (e-mail collection, notifications) were recommended but not verified by the agent.

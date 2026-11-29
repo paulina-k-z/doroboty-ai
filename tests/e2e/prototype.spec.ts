@@ -1020,6 +1020,12 @@ test("prototype strip is on public and workspace pages and leads to the privacy 
     await page.goto(path);
     await expect(strip).toContainText("Oferty, firmy i osoby są fikcyjne");
   }
+  // Problem reports go to the owner's Google Form in a new tab (no private e-mail on the site).
+  const footerReport = page
+    .getByRole("navigation", { name: "Stopka" })
+    .getByRole("link", { name: /Zgłoś problem/ });
+  await expect(footerReport).toHaveAttribute("href", "https://forms.gle/GMAnTXu6rRwUkvXt6");
+  await expect(footerReport).toHaveAttribute("target", "_blank");
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/#/oferty");
   // Full load: after an in-app route change the shell deliberately moves focus to <main>.
@@ -1033,6 +1039,9 @@ test("prototype strip is on public and workspace pages and leads to the privacy 
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Prywatność prototypu" })).toBeVisible();
   await expect(page.getByText("W Chrome nagranie przetwarza usługa Google")).toBeVisible();
+  await expect(
+    page.getByRole("main").getByRole("link", { name: /zgłosić przez formularz/ }),
+  ).toHaveAttribute("href", "https://forms.gle/GMAnTXu6rRwUkvXt6");
   await page.goto("/#/auth/sign-in?audience=candidate");
   await page.getByRole("button", { name: "Wejdź jako Anna Kowalska" }).click();
   await expect(strip).toBeVisible();
