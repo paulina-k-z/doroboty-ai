@@ -1,0 +1,7 @@
+# Keep repository text files LF on every OS; hashes and formatting checks depend on it.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.woff2 binary
