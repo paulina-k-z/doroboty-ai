@@ -1046,3 +1046,21 @@ test("prototype strip is on public and workspace pages and leads to the privacy 
   await page.getByRole("button", { name: "Wejdź jako Anna Kowalska" }).click();
   await expect(strip).toBeVisible();
 });
+
+test("analytics click capture skips private areas but keeps the public test button", async ({
+  page,
+}) => {
+  await page.goto("/#/");
+  const testButton = page.getByRole("link", { name: "Zobacz oferty" }).first();
+  await expect(testButton).toBeVisible();
+  expect(await testButton.evaluate((el) => el.closest(".ph-no-capture") === null)).toBe(true);
+  await page.goto("/#/auth/sign-in");
+  await expect(page.locator("main")).toHaveClass(/ph-no-capture/);
+  await choose(page, "Anna Kowalska");
+  await page.goto("/#/aplikuj/ai-product-manager");
+  await expect(page.locator("main")).toHaveClass(/ph-no-capture/);
+  await page.goto("/#/app/profil");
+  await expect(page.locator("main")).toHaveClass(/ph-no-capture/);
+  await expect(page.locator(".workspace-label")).toHaveClass(/ph-no-capture/);
+  await expect(page.locator(".topbar a")).toHaveClass(/ph-no-capture/);
+});

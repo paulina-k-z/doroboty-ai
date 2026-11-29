@@ -133,7 +133,8 @@ export function PrivacyPage() {
           Wersja opublikowana w internecie liczy anonimowe odsłony stron i kliknięcia w linki oraz
           przyciski w PostHog (serwery w UE): adres podstrony, napis na klikniętym elemencie, czas
           wizyty, przeglądarkę i przybliżoną lokalizację. Nie używa ciasteczek, nie nagrywa ekranu i
-          nie przesyła treści formularzy ani profili.
+          nie przesyła treści formularzy ani profili. Kliknięć w strefie konta, przy wyborze osoby i
+          w formularzu aplikacji nie zapisuje.
         </p>
         <p>
           Wyjątek: nagranie głosowe przy polach odpowiedzi korzysta z rozpoznawania mowy wbudowanego

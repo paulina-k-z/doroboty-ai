@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { NO_CAPTURE, isPrivateRoute } from "@/lib/analytics";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import {
   Menu,
@@ -170,7 +171,7 @@ export function Shell() {
               <BrandMark />
               DoRoboty.ai
             </Link>
-            <div className="workspace-label">
+            <div className={`workspace-label ${NO_CAPTURE}`}>
               <span className="workspace-avatar">{person.name[0]}</span>
               <div>
                 <strong>{person.name}</strong>
@@ -217,9 +218,16 @@ export function Shell() {
                     ? "Strefa pracodawcy"
                     : "Case study"}
               </span>
-              <Link to="/auth/sign-in">{person.name}</Link>
+              <Link className={NO_CAPTURE} to="/auth/sign-in">
+                {person.name}
+              </Link>
             </div>
-            <main id="main" ref={main} tabIndex={-1} className="main-content outline-none">
+            <main
+              id="main"
+              ref={main}
+              tabIndex={-1}
+              className={`main-content outline-none ${NO_CAPTURE}`}
+            >
               {content}
             </main>
           </div>
@@ -301,7 +309,12 @@ export function Shell() {
               </nav>
             </div>
           </header>
-          <main id="main" ref={main} tabIndex={-1} className="outline-none">
+          <main
+            id="main"
+            ref={main}
+            tabIndex={-1}
+            className={cn("outline-none", isPrivateRoute(pathname) && NO_CAPTURE)}
+          >
             {content}
           </main>
           <footer className="bg-muted/40 text-foreground shadow-[var(--gui-divider-top-shadow)]">
