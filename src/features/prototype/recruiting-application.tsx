@@ -1,11 +1,20 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import type { LinkProps } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ApplicationRecord } from "./application-record";
 import { nextStages, stageLabels, type Application } from "./model";
 import { usePrototype } from "./store";
 
-export function RecruitingApplication({ application }: { application: Application }) {
+export function RecruitingApplication({
+  application,
+  backTo,
+  backLabel,
+}: {
+  application: Application;
+  backTo?: LinkProps["to"];
+  backLabel?: string;
+}) {
   const { state, run } = usePrototype();
   const [note, setNote] = useState("");
   const [announcement, setAnnouncement] = useState("");
@@ -27,6 +36,8 @@ export function RecruitingApplication({ application }: { application: Applicatio
         application={application}
         companyName={company?.name ?? ""}
         audience="employer"
+        backTo={backTo}
+        backLabel={backLabel}
         history={application.events}
         statusRef={statusRef}
         footer={

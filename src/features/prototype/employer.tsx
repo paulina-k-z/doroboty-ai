@@ -13,14 +13,21 @@ import {
   contractLabels,
 } from "@/features/jobs/presentation";
 import { currentPerson, jobSchema } from "./model";
+import { ScreeningEditor } from "@/features/contribution-card/screening-editor";
+import { applicationsFor, dataset as screeningDataset } from "@/features/contribution-card/store";
+import { offerScreeningSchema, type OfferScreening } from "@/features/contribution-card/model";
 import { usePrototype } from "./store";
 import { Field } from "./workspace";
 import { Empty, NotFound, PageTitle } from "./shell";
+
+/** Company that hosts the prepared contribution-card test offers (recruiter persona). */
+const TEST_OFFERS_COMPANY = "10000000-0000-4000-8000-000000000001";
 
 export function EmployerJobs() {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
   const jobs = state.jobs.filter((x) => x.companyId === person.companyId);
+  const testOffers = person.companyId === TEST_OFFERS_COMPANY ? screeningDataset.jobs : [];
   return (
     <>
       <PageTitle
@@ -33,38 +40,74 @@ export function EmployerJobs() {
         Moje oferty
       </PageTitle>
       <div className="space-y-4">
-        {jobs.length ? (
-          jobs.map((job) => (
-            <article key={job.id} className="prototype-panel">
-              <div className="flex flex-wrap justify-between gap-4">
-                <div>
-                  <Link
-                    className="text-xl font-semibold text-[var(--gui-link)]"
-                    to={`/app/oferty/${job.id}`}
-                  >
+        {testOffers.map((job) => (
+          <article key={job.id} className="prototype-panel employer-offer">
+            <div>
+              <h2 className="employer-offer-title">{job.title}</h2>
+              <p className="mt-2 text-muted-foreground">
+                {job.team} · {applicationsFor(job.id).length} aplikacji · Opublikowana
+              </p>
+            </div>
+            <OfferActions
+              offerTo={`/app/oferty/${job.id}`}
+              applicationsTo={`/app/oferty/${job.id}/aplikacje`}
+              count={applicationsFor(job.id).length}
+            />
+          </article>
+        ))}
+        {jobs.map((job) => {
+          const count = state.applications.filter((x) => x.jobId === job.id).length;
+          return (
+            <article key={job.id} className="prototype-panel employer-offer">
+              <div>
+                <h2 className="employer-offer-title">
+                  <Link className="text-[var(--gui-link)]" to={`/app/oferty/${job.id}`}>
                     {job.title}
                   </Link>
-                  <p className="mt-3 text-muted-foreground">
-                    {state.applications.filter((x) => x.jobId === job.id).length} aplikacji ·{" "}
-                    {job.publicationStatus === "published" ? "Opublikowana" : "Szkic"}
-                  </p>
-                </div>
-                <Link
-                  to={`/oferty/${job.slug}`}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
-                >
-                  Zobacz ofertę
-                </Link>
+                </h2>
+                <p className="mt-2 text-muted-foreground">
+                  {count} aplikacji ·{" "}
+                  {job.publicationStatus === "published" ? "Opublikowana" : "Szkic"}
+                  {job.screening ? " · z pytaniami do kandydatów" : ""}
+                </p>
               </div>
+              <OfferActions
+                offerTo={`/oferty/${job.slug}`}
+                applicationsTo={`/app/oferty/${job.id}/aplikacje`}
+                count={count}
+              />
             </article>
-          ))
-        ) : (
+          );
+        })}
+        {!jobs.length && !testOffers.length && (
           <Empty>Nie masz jeszcze ofert. Dodaj pierwszą ofertę.</Empty>
         )}
       </div>
     </>
   );
 }
+/** The same two actions for every offer, aligned right. */
+function OfferActions({
+  offerTo,
+  applicationsTo,
+  count,
+}: {
+  offerTo: string;
+  applicationsTo: string;
+  count: number;
+}) {
+  return (
+    <div className="employer-offer-actions">
+      <Link to={offerTo} className={buttonVariants({ variant: "outline" })}>
+        Zobacz ofertę
+      </Link>
+      <Link to={applicationsTo} className={buttonVariants()}>
+        Aplikacje ({count})
+      </Link>
+    </div>
+  );
+}
+
 export function EmployerJobEditor() {
   const { id } = useParams();
   const { state, run } = usePrototype();
@@ -77,6 +120,9 @@ export function EmployerJobEditor() {
   const [source, setSource] = useState(existing?.sourceBrief ?? "");
   const [generated, setGenerated] = useState(existing?.generatedDescription ?? "");
   const [approved, setApproved] = useState(false);
+  const [screening, setScreening] = useState<OfferScreening | undefined>(
+    existing?.screening ?? undefined,
+  );
   const [error, setError] = useState("");
   if (id !== "nowa" && !existing) return <NotFound />;
   function publish(e: FormEvent<HTMLFormElement>) {
@@ -87,6 +133,14 @@ export function EmployerJobEditor() {
       return;
     }
     const data = new FormData(e.currentTarget);
+    const checkedScreening = screening ? offerScreeningSchema.safeParse(screening) : undefined;
+    if (checkedScreening && !checkedScreening.success) {
+      setError(
+        "Uzupełnij pytania do kandydatów: każde pytanie potrzebuje treści i co najmniej jednego kryterium z wypełnionymi trzema polami.",
+      );
+      document.getElementById("screening-title")?.scrollIntoView({ block: "start" });
+      return;
+    }
     const newId = existing?.id ?? crypto.randomUUID();
     const parsed = jobSchema.safeParse({
       id: newId,
@@ -121,6 +175,7 @@ export function EmployerJobEditor() {
       publishedAt: existing?.publishedAt ?? new Date().toISOString(),
       expiryAt: existing?.expiryAt ?? "2099-12-31T23:59:59.000Z",
       verificationStatus: "employer_verified",
+      screening: checkedScreening ? checkedScreening.data : null,
     });
     if (
       !parsed.success ||
@@ -252,6 +307,13 @@ export function EmployerJobEditor() {
             <Input name="salaryMax" type="number" min="0" defaultValue={existing?.salaryMax} />
           </Field>
         </div>
+        <ScreeningEditor
+          value={screening}
+          onChange={(next) => {
+            setScreening(next);
+            setApproved(false);
+          }}
+        />
         <label className="flex items-start gap-3">
           <Checkbox
             checked={approved}

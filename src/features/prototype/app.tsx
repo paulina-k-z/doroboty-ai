@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route, Navigate } from "react-router";
+import { HashRouter, Routes, Route, Navigate, useParams } from "react-router";
 import { PrototypeProvider } from "./store";
 import { Shell, NotFound } from "./shell";
 import HomePage from "./home";
@@ -14,9 +14,24 @@ import {
   ApplicationsPage,
   ApplicationDetail,
 } from "./workspace";
-import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
+import { EmployerJobs, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+import {
+  OfferApplicationDetailRoute,
+  OfferApplicationsRoute,
+  OfferCompareRoute,
+  OfferRoute,
+} from "@/features/contribution-card/offer-applications";
+import { FacilitatorPage } from "@/features/contribution-card/facilitator";
+import { ProjectEditorPage } from "@/features/contribution-card/profile-projects";
+import { EvaluationPage } from "@/features/contribution-card/evaluation";
+import { ContributionComparePage } from "@/features/contribution-card/contribution-compare";
+/** Old test-screen links (/app/przesiew/...) now live under the offer's applications. */
+function LegacyScreeningRedirect() {
+  const { jobId, "*": rest } = useParams();
+  return <Navigate to={`/app/oferty/${jobId}/aplikacje${rest ? `/${rest}` : ""}`} replace />;
+}
 function AppRoutes() {
   return (
     <Routes>
@@ -58,6 +73,14 @@ function AppRoutes() {
           element={
             <RequireRole role="candidate">
               <ProfilePage preview />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/profil/projekty/:id"
+          element={
+            <RequireRole role="candidate">
+              <ProjectEditorPage />
             </RequireRole>
           }
         />
@@ -105,10 +128,36 @@ function AppRoutes() {
           path="app/oferty/:id"
           element={
             <RequireRole role="employer">
-              <EmployerJobEditor />
+              <OfferRoute />
             </RequireRole>
           }
         />
+        <Route
+          path="app/oferty/:jobId/aplikacje"
+          element={
+            <RequireRole role="employer">
+              <OfferApplicationsRoute />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/oferty/:jobId/aplikacje/porownanie"
+          element={
+            <RequireRole role="employer">
+              <OfferCompareRoute />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/oferty/:jobId/aplikacje/:applicationId"
+          element={
+            <RequireRole role="employer">
+              <OfferApplicationDetailRoute />
+            </RequireRole>
+          }
+        />
+        <Route path="app/przesiew" element={<Navigate to="/app/oferty" replace />} />
+        <Route path="app/przesiew/:jobId/*" element={<LegacyScreeningRedirect />} />
         <Route
           path="app/organizacja"
           element={
@@ -126,6 +175,14 @@ function AppRoutes() {
           }
         />
         <Route
+          path="app/kandydaci/porownanie"
+          element={
+            <RequireRole role="employer">
+              <ContributionComparePage />
+            </RequireRole>
+          }
+        />
+        <Route
           path="app/kandydaci/:id"
           element={
             <RequireRole role="employer">
@@ -138,6 +195,22 @@ function AppRoutes() {
           element={
             <RequireRole role="operator">
               <CasePage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/case/ocena/:applicationId"
+          element={
+            <RequireRole role="operator">
+              <EvaluationPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/case/karta-wkladu"
+          element={
+            <RequireRole role="operator">
+              <FacilitatorPage />
             </RequireRole>
           }
         />

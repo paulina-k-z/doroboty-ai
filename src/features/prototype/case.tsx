@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { PageTitle } from "./shell";
 export function CasePage() {
   return (
@@ -20,6 +21,16 @@ export function CasePage() {
         >
           Pobierz dane etapu początkowego
         </a>
+      </section>
+      <section className="prototype-panel prototype-form mt-6">
+        <h2>Test karty wkładu</h2>
+        <p>
+          Przygotuj sesję testu użyteczności: wybierz ofertę z kartą wkładu i kolejność, a po sesji
+          sprawdź wyniki uczestnika.
+        </p>
+        <Link className="text-[var(--gui-link)] underline" to="/app/case/karta-wkladu">
+          Otwórz test karty wkładu
+        </Link>
       </section>
     </>
   );

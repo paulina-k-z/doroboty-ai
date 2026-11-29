@@ -13,6 +13,7 @@ import {
   Building2,
   Settings,
   LayoutDashboard,
+  ClipboardList,
 } from "lucide-react";
 import { BrandMark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -86,7 +87,10 @@ export function Shell() {
     person?.role === "employer"
       ? employerNav
       : person?.role === "operator"
-        ? [["/app/case", "Materiały case study", FileText] as const]
+        ? ([
+            ["/app/case", "Materiały case study", FileText],
+            ["/app/case/karta-wkladu", "Test karty wkładu", ClipboardList],
+          ] as const)
         : candidateNav;
   const content = (
     <>
@@ -160,7 +164,7 @@ export function Shell() {
             <nav id="workspace-nav" aria-label="Panel użytkownika">
               {nav.map(([to, label, Icon]) => (
                 <NavLink
-                  end={to === "/app"}
+                  end={to === "/app" || to === "/app/case"}
                   key={to}
                   to={to}
                   onClick={() => setMenuAt(null)}

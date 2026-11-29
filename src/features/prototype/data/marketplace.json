@@ -138,7 +138,50 @@
       "publicationStatus": "published",
       "publishedAt": "2026-09-16T09:00:00.000Z",
       "expiryAt": "2026-11-16T23:59:59.000Z",
-      "verificationStatus": "unverified"
+      "verificationStatus": "unverified",
+      "screening": {
+        "questions": [
+          "Skąd wiesz, że ludzie z tego korzystają, a nie tylko mają dostęp?",
+          "Który krok pracy zespołu zmieniłeś? Jak wyglądał przed zmianą i po niej?"
+        ],
+        "criteria": [
+          {
+            "id": "own-action",
+            "question": 0,
+            "label": "Własne działanie",
+            "checks": "Czy kandydat opisuje, co zrobił sam, a nie co zrobił zespół",
+            "interviewQuestion": "Co w tym było Twoje?"
+          },
+          {
+            "id": "usage-check",
+            "question": 0,
+            "label": "Sposób sprawdzenia użycia",
+            "checks": "Czy podaje, jak sprawdził użycie (dane, ankieta, rozmowy) i z jakim wynikiem",
+            "interviewQuestion": "Jak sprawdziłeś, że ludzie z tego korzystają?"
+          },
+          {
+            "id": "failure",
+            "question": 0,
+            "label": "Coś, co nie zadziałało",
+            "checks": "Czy opisuje konkretny problem i to, co z nim zrobił",
+            "interviewQuestion": "Co nie zadziałało i co z tym zrobiłeś?"
+          },
+          {
+            "id": "before-after",
+            "question": 1,
+            "label": "Zmiana przed i po",
+            "checks": "Czy opisuje stan przed i po zmianie, z mierzalną różnicą",
+            "interviewQuestion": "Jak to wyglądało przed zmianą i co się poprawiło?"
+          },
+          {
+            "id": "own-decision",
+            "question": 1,
+            "label": "Własna decyzja z alternatywą",
+            "checks": "Czy podaje decyzję podjętą samodzielnie i odrzuconą opcję",
+            "interviewQuestion": "Jaką decyzję podjąłeś sam i co jeszcze rozważałeś?"
+          }
+        ]
+      }
     },
     {
       "id": "20000000-0000-4000-8000-000000000005",

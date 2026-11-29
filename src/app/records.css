@@ -337,3 +337,14 @@
   border-radius: 10px;
   background: var(--gui-canvas);
 }
+
+/* Three record tabs (answer, contribution card, CV) wrap instead of clipping on narrow screens. */
+@media (max-width: 480px) {
+  .record-tabs {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .record-tabs .record-tab {
+    padding-inline: 10px;
+  }
+}

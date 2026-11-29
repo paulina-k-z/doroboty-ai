@@ -1,3 +1,5 @@
+import type { OfferScreening } from "@/features/contribution-card/model";
+
 export const jobCategories = ["build", "apply", "lead"] as const;
 export const jobFunctions = [
   "product",
@@ -58,6 +60,8 @@ export type Job = {
   salaryPeriod?: "month" | "year";
   salaryKind?: "gross" | "net";
   publicationStatus: PublicationStatus;
+  /** Offer questions and answer criteria (contribution card). */
+  screening?: OfferScreening | null;
   publishedAt: string;
   expiryAt: string;
   verificationStatus: "unverified" | "editorial" | "employer_verified";

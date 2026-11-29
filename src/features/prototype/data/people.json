@@ -8,7 +8,20 @@
     "location": "Warszawa",
     "cv": "Anna Kowalska — Product Manager\n2022–2026: prowadzenie rozwoju narzędzi dla zespołów operacyjnych. Badania z 18 użytkownikami, priorytetyzacja i wdrożenie asystenta do zgłoszeń. Skrócenie czasu obsługi o 30%.\n2019–2022: Product Analyst. Analiza lejków i eksperymenty A/B.\nUmiejętności: discovery, analityka produktu, współpraca z inżynierami, prototypowanie AI.",
     "exampleScore": 84,
-    "exampleSummary": "Doświadczenie w badaniach użytkowników i wdrażaniu automatyzacji. Warto porozmawiać o sposobie mierzenia efektów i współpracy z zespołem."
+    "exampleSummary": "Doświadczenie w badaniach użytkowników i wdrażaniu automatyzacji. Warto porozmawiać o sposobie mierzenia efektów i współpracy z zespołem.",
+    "projects": [
+      {
+        "id": "projekt-anna-triage",
+        "title": "Podpowiedzi kategorii dla zgłoszeń serwisowych",
+        "categories": ["apply"],
+        "stage": "pilot",
+        "role": "led",
+        "material": "usage",
+        "ownWork": "Sama rozpisałam nowy krok przypisywania kategorii, przygotowałam zestaw 200 przykładowych zgłoszeń do sprawdzenia podpowiedzi i prowadziłam cotygodniowy przegląd błędów z zespołem.",
+        "withOthers": "Integrację z systemem zgłoszeń zrobił programista, a kierowniczka zespołu wybrała, która zmiana bierze udział w pilotażu.",
+        "aiUse": "Model podpowiada kategorię i krótkie uzasadnienie, a konsultant ją zatwierdza albo poprawia. AI pomagało mi też grupować uwagi z przeglądów błędów."
+      }
+    ]
   },
   {
     "id": "candidate-marek",
@@ -19,7 +32,20 @@
     "location": "Kraków",
     "cv": "Marek Nowak — Product Owner\n2021–2026: rozwój platformy B2B. Automatyzacja obsługi zgłoszeń i skrócenie czasu odpowiedzi o 25%. Prowadzenie warsztatów z użytkownikami, praca z backlogiem i zespołem wdrożeniowym.",
     "exampleScore": 72,
-    "exampleSummary": "Doświadczenie w produktach B2B i automatyzacji obsługi. Podczas rozmowy warto doprecyzować zakres samodzielnych decyzji."
+    "exampleSummary": "Doświadczenie w produktach B2B i automatyzacji obsługi. Podczas rozmowy warto doprecyzować zakres samodzielnych decyzji.",
+    "projects": [
+      {
+        "id": "projekt-marek-oferty",
+        "title": "Szkice ofert B2B z podpowiedziami",
+        "categories": ["apply", "lead"],
+        "stage": "daily",
+        "role": "led",
+        "material": "usage",
+        "ownWork": "Sam przygotowałem szablony ofert, zasady sprawdzania cen i prowadziłem przegląd pierwszych 50 ofert z handlowcami.",
+        "withOthers": "Integrację z CRM zrobił zespół IT, a kierownik sprzedaży wybrał dwa zespoły do startu.",
+        "aiUse": "Model przygotowuje szkic oferty z notatki ze spotkania, a handlowiec poprawia ceny i warunki przed wysłaniem."
+      }
+    ]
   },
   {
     "id": "employer-brightlabs",

@@ -2,6 +2,12 @@ import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
+import {
+  contributionSchema,
+  offerScreeningSchema,
+  projectSchema,
+  type Contribution,
+} from "@/features/contribution-card/model";
 
 const id = z
   .string()
@@ -53,6 +59,9 @@ export const jobSchema = z
     verificationStatus: z.enum(["unverified", "editorial", "employer_verified"]),
     sourceBrief: text.optional(),
     generatedDescription: text.optional(),
+    /** Offer questions and answer criteria prepared by the technical person. */
+    /** null = the employer removed the questions explicitly (not re-seeded on load). */
+    screening: offerScreeningSchema.nullable().optional(),
   })
   .refine(
     (job) =>
@@ -72,6 +81,7 @@ const personSchema = profileSchema.extend({
   cv: text,
   exampleScore: z.number().int().min(0).max(100),
   exampleSummary: text,
+  projects: z.array(projectSchema).max(20).default([]),
 });
 export const stages = [
   "submitted",
@@ -122,6 +132,7 @@ const applicationSchema = z.object({
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
     .min(1)
     .max(30),
+  contribution: contributionSchema.optional(),
 });
 const draftSchema = z.object({
   candidateId: id,
@@ -129,6 +140,8 @@ const draftSchema = z.object({
   notes: text,
   generated: text,
   answer: text,
+  projectId: z.string().max(100).optional(),
+  offerAnswers: z.array(text).max(2).optional(),
 });
 export const stateSchema = z
   .object({
@@ -201,7 +214,15 @@ export type Action =
   | { type: "select_person"; id: string | null }
   | { type: "profile"; value: z.infer<typeof profileSchema> }
   | { type: "toggle_saved"; jobId: string }
-  | { type: "draft"; jobId: string; notes: string; generated: string; answer: string }
+  | {
+      type: "draft";
+      jobId: string;
+      notes: string;
+      generated: string;
+      answer: string;
+      projectId?: string;
+      offerAnswers?: string[];
+    }
   | {
       type: "submit";
       jobId: string;
@@ -209,6 +230,17 @@ export type Action =
       generated: string;
       answer: string;
       consent: boolean;
+      projectId?: string;
+      offerAnswers?: string[];
+    }
+  | { type: "project_save"; project: z.infer<typeof projectSchema> }
+  | { type: "project_delete"; id: string }
+  | {
+      type: "evaluate";
+      applicationId: string;
+      criterionId: string;
+      met: boolean | null;
+      evidence: string;
     }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
@@ -245,6 +277,26 @@ export function initialState(): State {
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
   return stateSchema.parse(state);
+}
+/**
+ * Older browser saves predate profile projects and offer questions. Fill only fields that
+ * are absent (never an explicit null/empty value) from the seed so the seeded flow works
+ * without a reset. Runs before schema validation for storage reads and imports.
+ */
+export function migrateLegacy(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object") return raw;
+  const s = raw as { jobs?: Record<string, unknown>[]; people?: Record<string, unknown>[] };
+  const seedJobs = new Map(marketplace.jobs.map((j) => [j.id, j as Record<string, unknown>]));
+  const seedPeople = new Map(people.map((p) => [p.id, p as Record<string, unknown>]));
+  for (const job of s.jobs ?? []) {
+    const seed = seedJobs.get(String(job.id));
+    if (seed && !("screening" in job) && seed.screening) job.screening = seed.screening;
+  }
+  for (const person of s.people ?? []) {
+    const seed = seedPeople.get(String(person.id));
+    if (seed && !("projects" in person) && seed.projects) person.projects = seed.projects;
+  }
+  return raw;
 }
 export function publishedJobs(state: State): JobWithCompany[] {
   return state.jobs
@@ -298,6 +350,26 @@ export function transition(
     if (!action.consent) fail("Zatwierdź treść i zgodę na przesłanie aplikacji.");
     if (s.applications.some((x) => x.candidateId === p.id && x.jobId === job.id))
       fail("Aplikacja na tę ofertę została już wysłana.");
+    let contribution: Contribution | undefined;
+    if (job.screening) {
+      const project = p.projects.find((x) => x.id === action.projectId);
+      if (!project) fail("Wybierz projekt do oceny.");
+      const answers = (action.offerAnswers ?? []).map((x) => x.trim());
+      if (
+        answers.length !== job.screening.questions.length ||
+        answers.some((x) => x.length < MIN_APPLICATION_ANSWER_LENGTH)
+      )
+        fail(
+          `Odpowiedz na pytania do oferty (każda odpowiedź co najmniej ${MIN_APPLICATION_ANSWER_LENGTH} znaków).`,
+        );
+      contribution = contributionSchema.parse({
+        project,
+        questions: job.screening.questions,
+        answers,
+        criteria: job.screening.criteria,
+        evaluations: {},
+      });
+    }
     s.applications.push(
       applicationSchema.parse({
         id: newId,
@@ -314,6 +386,7 @@ export function transition(
         summary: p.exampleSummary,
         stage: "submitted",
         events: [{ stage: "submitted", at: now, note: "" }],
+        contribution,
       }),
     );
     s.drafts = s.drafts.filter((x) => !(x.candidateId === p.id && x.jobId === job.id));
@@ -344,6 +417,34 @@ export function transition(
       if (s.jobs[index].companyId !== p.companyId) fail("Nie można zmienić tej oferty.");
       s.jobs[index] = job;
     } else s.jobs.unshift(job);
+  } else if (action.type === "project_save") {
+    const p = candidate();
+    const project = projectSchema.parse(action.project);
+    const index = p.projects.findIndex((x) => x.id === project.id);
+    if (index >= 0) p.projects[index] = project;
+    else {
+      if (p.projects.length >= 20) fail("Możesz opisać najwyżej 20 projektów.");
+      p.projects.push(project);
+    }
+  } else if (action.type === "project_delete") {
+    const p = candidate();
+    p.projects = p.projects.filter((x) => x.id !== action.id);
+    s.drafts = s.drafts.map((d) =>
+      d.candidateId === p.id && d.projectId === action.id ? { ...d, projectId: undefined } : d,
+    );
+  } else if (action.type === "evaluate") {
+    if (person?.role !== "operator") fail("Etykiety ustawia prowadzący.");
+    const application = s.applications.find((x) => x.id === action.applicationId);
+    const contribution = application?.contribution;
+    const criterion = contribution?.criteria.find((x) => x.id === action.criterionId);
+    if (!contribution || !criterion) return fail("Nie znaleziono kryterium tej aplikacji.");
+    if (action.met === null) delete contribution.evaluations[criterion.id];
+    else {
+      const evidence = action.met ? action.evidence.trim() : "";
+      if (action.met && (!evidence || !contribution.answers[criterion.question].includes(evidence)))
+        fail("Wskaż fragment, który dokładnie występuje w odpowiedzi kandydata.");
+      contribution.evaluations[criterion.id] = { met: action.met, evidence };
+    }
   } else if (action.type === "company") {
     const p = employer();
     Object.assign(

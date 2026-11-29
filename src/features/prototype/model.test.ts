@@ -139,3 +139,114 @@ describe("coherent browser scenario", () => {
     ).toThrow();
   });
 });
+
+describe("contribution card flows", () => {
+  const screenedJob = (s: State) => s.jobs.find((j) => j.screening)!;
+  const answers = [
+    "Sprawdzałam w rejestrze, ile zgłoszeń konsultanci zatwierdzili z podpowiedzią: 160 z 200.",
+    "Zmieniłam krok przypisywania kategorii; przed zmianą trwał 4 minuty, po zmianie 1,5 minuty.",
+  ];
+  function submittedWithCard() {
+    const s = as(initialState(), "candidate-anna");
+    const job = screenedJob(s);
+    const projectId = s.people.find((p) => p.id === "candidate-anna")!.projects[0].id;
+    return transition(
+      s,
+      {
+        type: "submit",
+        jobId: job.id,
+        notes: "",
+        generated: "",
+        answer: "Approved application with sufficient context.",
+        consent: true,
+        projectId,
+        offerAnswers: answers,
+      },
+      time,
+      "application-card",
+    );
+  }
+  it("saves profile projects with at most two categories", () => {
+    const s = as(initialState(), "candidate-marek");
+    const project = {
+      id: "projekt-marek",
+      title: "Asystent ofert B2B",
+      categories: ["apply", "lead"] as ("apply" | "lead" | "build")[],
+      stage: "pilot" as const,
+      role: "led" as const,
+      material: "usage" as const,
+      ownWork: "Sam przygotowałem szablony ofert.",
+      withOthers: "Integrację zrobił zespół IT.",
+      aiUse: "Model proponował pierwszą wersję oferty.",
+    };
+    const saved = transition(s, { type: "project_save", project });
+    expect(
+      saved.people.find((p) => p.id === "candidate-marek")!.projects.map((p) => p.id),
+    ).toContain("projekt-marek");
+    expect(() =>
+      transition(s, {
+        type: "project_save",
+        project: { ...project, categories: ["apply", "lead", "build"] },
+      }),
+    ).toThrow();
+  });
+  it("requires a project and offer answers when the job has questions", () => {
+    const s = as(initialState(), "candidate-anna");
+    const base = {
+      type: "submit" as const,
+      jobId: screenedJob(s).id,
+      notes: "",
+      generated: "",
+      answer: "Approved application with sufficient context.",
+      consent: true,
+    };
+    expect(() => transition(s, base, time)).toThrow("Wybierz projekt");
+    const projectId = s.people.find((p) => p.id === "candidate-anna")!.projects[0].id;
+    expect(() => transition(s, { ...base, projectId, offerAnswers: ["za krótko"] }, time)).toThrow(
+      "Odpowiedz na pytania",
+    );
+  });
+  it("snapshots the card and keeps it when the profile project changes", () => {
+    let s = submittedWithCard();
+    const app = s.applications.find((a) => a.id === "application-card")!;
+    expect(app.contribution?.answers).toEqual(answers);
+    expect(app.contribution?.criteria).toHaveLength(5);
+    const original = app.contribution!.project.title;
+    s = transition(s, { type: "project_delete", id: app.contribution!.project.id });
+    expect(
+      s.applications.find((a) => a.id === "application-card")!.contribution!.project.title,
+    ).toBe(original);
+  });
+  it("lets only the operator set labels with an exact answer fragment", () => {
+    const s = submittedWithCard();
+    const evaluate = {
+      type: "evaluate" as const,
+      applicationId: "application-card",
+      criterionId: "usage-check",
+      met: true,
+      evidence: "160 z 200",
+    };
+    expect(() => transition(s, evaluate)).toThrow("prowadzący");
+    const operator = as(s, "operator");
+    expect(() => transition(operator, { ...evaluate, evidence: "nie ma w odpowiedzi" })).toThrow(
+      "fragment",
+    );
+    const done = transition(operator, evaluate);
+    const card = done.applications.find((a) => a.id === "application-card")!.contribution!;
+    expect(card.evaluations["usage-check"]).toEqual({ met: true, evidence: "160 z 200" });
+    const cleared = transition(done, { ...evaluate, met: null });
+    expect(
+      cleared.applications.find((a) => a.id === "application-card")!.contribution!.evaluations,
+    ).toEqual({});
+  });
+  it("accepts saves made before projects and offer questions existed", () => {
+    const legacy = structuredClone(initialState()) as unknown as {
+      people: Record<string, unknown>[];
+      jobs: Record<string, unknown>[];
+    };
+    for (const p of legacy.people) delete p.projects;
+    for (const j of legacy.jobs) delete j.screening;
+    const parsed = stateSchema.parse(legacy);
+    expect(parsed.people.every((p) => p.projects.length === 0)).toBe(true);
+  });
+});

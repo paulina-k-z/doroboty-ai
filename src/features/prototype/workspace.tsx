@@ -16,6 +16,16 @@ import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
 import { RecruitingApplication } from "./recruiting-application";
 import { CandidateApplication } from "./candidate-application";
+import { ProfileProjects } from "@/features/contribution-card/profile-projects";
+import { ContributionLabels } from "@/features/contribution-card/contribution-view";
+import { MAX_COMPARE, comparable } from "@/features/contribution-card/contribution-compare";
+import { Table2 } from "lucide-react";
+import { DictationButton } from "@/features/contribution-card/dictation";
+import { FormSelect } from "@/components/ui/form-select";
+import {
+  ApplicationContributionFields,
+  contributionProblem,
+} from "@/features/contribution-card/application-fields";
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -197,6 +207,7 @@ export function ProfilePage({ preview = false }: { preview?: boolean }) {
           {message && <p role="status">{message}</p>}
         </form>
       )}
+      <ProfileProjects preview={preview} />
       <section className="prototype-panel mt-6">
         <h2 className="mb-4 flex items-center gap-2">
           <FileText className="size-5" />
@@ -239,6 +250,8 @@ export function ApplyPage() {
   const notes = draft?.notes ?? "";
   const generated = draft?.generated ?? "";
   const [answer, setAnswer] = useState(draft?.answer ?? "");
+  const [projectId, setProjectId] = useState(draft?.projectId ?? "");
+  const [offerAnswers, setOfferAnswers] = useState<string[]>(draft?.offerAnswers ?? []);
   const [consent, setConsent] = useState(false);
   const [message, setMessage] = useState("");
   const [attempted, setAttempted] = useState(false);
@@ -273,6 +286,13 @@ export function ApplyPage() {
     e.preventDefault();
     if (submittedOnce.current) return;
     setAttempted(true);
+    const problem =
+      job!.screening &&
+      contributionProblem(job!.screening, projectId, offerAnswers, person.projects);
+    if (problem) {
+      document.getElementById(problem.field)?.focus();
+      return;
+    }
     if (answerLength < MIN_APPLICATION_ANSWER_LENGTH) {
       answerInput.current?.focus();
       return;
@@ -281,7 +301,10 @@ export function ApplyPage() {
       document.getElementById("application-consent")?.focus();
       return;
     }
-    if (run({ type: "submit", jobId: job!.id, notes, generated, answer, consent })) {
+    const contribution = job!.screening ? { projectId, offerAnswers } : {};
+    if (
+      run({ type: "submit", jobId: job!.id, notes, generated, answer, consent, ...contribution })
+    ) {
       submittedOnce.current = true;
       setSubmitted(true);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -322,6 +345,28 @@ export function ApplyPage() {
               contextLabel="CV z Twojego profilu"
             />
           </section>
+          {job.screening && (
+            <ApplicationContributionFields
+              screening={job.screening}
+              projects={person.projects}
+              projectId={projectId}
+              answers={offerAnswers}
+              attempted={attempted}
+              disabled={submitted}
+              onProject={(id) => {
+                setProjectId(id);
+                setConsent(false);
+              }}
+              onAnswer={(index, value) => {
+                setOfferAnswers((prev) => {
+                  const next = [...prev];
+                  next[index] = value;
+                  return next.map((x) => x ?? "");
+                });
+                setConsent(false);
+              }}
+            />
+          )}
           <section
             className="application-form-section application-answer"
             aria-label="Odpowiedź do aplikacji"
@@ -342,6 +387,15 @@ export function ApplyPage() {
                 }}
               />
             </Field>
+            <DictationButton
+              label="Dlaczego pasujesz do tej roli?"
+              value={answer}
+              disabled={submitted}
+              onChange={(next) => {
+                setAnswer(next);
+                setConsent(false);
+              }}
+            />
             <p
               id="application-answer-help"
               role={answerInvalid ? "alert" : undefined}
@@ -387,7 +441,16 @@ export function ApplyPage() {
                 disabled={submitted}
                 variant="outline"
                 onClick={() => {
-                  if (run({ type: "draft", jobId: job.id, notes, generated, answer }))
+                  if (
+                    run({
+                      type: "draft",
+                      jobId: job.id,
+                      notes,
+                      generated,
+                      answer,
+                      ...(job.screening ? { projectId, offerAnswers } : {}),
+                    })
+                  )
                     setMessage("Szkic został zapisany.");
                 }}
               >
@@ -414,14 +477,47 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
   const [query, setQuery] = useState("");
-  const [params] = useSearchParams();
-  const applications = state.applications.filter(
-    (x) =>
-      (employer ? x.companyId === person.companyId : x.candidateId === person.id) &&
-      `${x.candidateName} ${x.jobTitle}`
-        .toLocaleLowerCase("pl")
-        .includes(query.toLocaleLowerCase("pl")),
+  const [criterionLabel, setCriterionLabel] = useState("");
+  const [criterionState, setCriterionState] = useState("any");
+  const [params, setParams] = useSearchParams();
+  const own = state.applications.filter((x) =>
+    employer ? x.companyId === person.companyId : x.candidateId === person.id,
   );
+  // Criteria are matched by label across offers; employer-only contribution filter/sort.
+  const criterionLabels = employer
+    ? [...new Set(own.flatMap((x) => x.contribution?.criteria.map((c) => c.label) ?? []))]
+    : [];
+  const evaluation = (x: (typeof own)[number]) => {
+    const c = x.contribution?.criteria.find((item) => item.label === criterionLabel);
+    return c ? x.contribution!.evaluations[c.id] : undefined;
+  };
+  const rank = (x: (typeof own)[number]) =>
+    evaluation(x)?.met === true ? 0 : evaluation(x)?.met === false ? 2 : 1;
+  // Comparison demo: 2–5 applications with a card, all for the same offer.
+  const selected = employer
+    ? comparable(own, (params.get("wybrani") ?? "").split(",")).map((a) => a.id)
+    : [];
+  const selectedJob = own.find((a) => a.id === selected[0])?.jobId;
+  const toggle = (id: string, on: boolean) => {
+    const ids = on ? [...selected, id] : selected.filter((x) => x !== id);
+    const next = new URLSearchParams(params);
+    if (ids.length) next.set("wybrani", ids.join(","));
+    else next.delete("wybrani");
+    setParams(next, { replace: true });
+  };
+  const applications = own
+    .filter(
+      (x) =>
+        `${x.candidateName} ${x.jobTitle}`
+          .toLocaleLowerCase("pl")
+          .includes(query.toLocaleLowerCase("pl")) &&
+        (!criterionLabel ||
+          criterionState === "any" ||
+          (criterionState === "met" && evaluation(x)?.met === true) ||
+          (criterionState === "unmet" && evaluation(x)?.met === false) ||
+          (criterionState === "pending" && x.contribution && !evaluation(x))),
+    )
+    .sort((a, b) => (criterionLabel ? rank(a) - rank(b) : 0));
   return (
     <>
       <PageTitle>{employer ? "Kandydaci" : "Moje aplikacje"}</PageTitle>
@@ -433,6 +529,38 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
       <Field label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}>
         <Input value={query} onChange={(e) => setQuery(e.target.value)} />
       </Field>
+      {criterionLabels.length > 0 && (
+        <div className="contribution-list-filters">
+          <Field label="Kryterium (ocena AI)">
+            <FormSelect
+              ariaLabel="Kryterium (ocena AI)"
+              value={criterionLabel}
+              options={[
+                { value: "", label: "Wszystkie kryteria" },
+                ...criterionLabels.map((label) => ({ value: label, label })),
+              ]}
+              onValueChange={(value) => {
+                setCriterionLabel(value);
+                if (!value) setCriterionState("any");
+              }}
+            />
+          </Field>
+          <Field label="Ocena kryterium">
+            <FormSelect
+              ariaLabel="Ocena kryterium"
+              value={criterionState}
+              disabled={!criterionLabel}
+              options={[
+                { value: "any", label: "Wszystkie (najpierw spełnia)" },
+                { value: "met", label: "Spełnia" },
+                { value: "unmet", label: "Nie spełnia" },
+                { value: "pending", label: "Ocena w toku" },
+              ]}
+              onValueChange={setCriterionState}
+            />
+          </Field>
+        </div>
+      )}
       <div className="mt-6 space-y-4">
         {applications.length ? (
           applications.map((a) => (
@@ -452,15 +580,67 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
                   </p>
                   <p>{stageLabels[a.stage]}</p>
                 </div>
-                <MatchScore score={a.score} />
+                <div className="flex flex-wrap items-center gap-3">
+                  <MatchScore score={a.score} />
+                  {employer && a.contribution && (
+                    <label className="screening-compare-check">
+                      <Checkbox
+                        checked={selected.includes(a.id)}
+                        disabled={
+                          !selected.includes(a.id) &&
+                          (selected.length >= MAX_COMPARE ||
+                            (selectedJob !== undefined && selectedJob !== a.jobId))
+                        }
+                        onCheckedChange={(on) => toggle(a.id, on)}
+                        aria-label={`Porównaj: ${a.candidateName}`}
+                      />
+                      <span>Porównaj</span>
+                    </label>
+                  )}
+                </div>
               </div>
               {employer && <p className="mt-4 text-muted-foreground">{a.summary}</p>}
+              {employer && a.contribution && (
+                <div className="contribution-list-card">
+                  <p className="screening-project-title">
+                    Projekt do oceny: {a.contribution.project.title}
+                  </p>
+                  <ContributionLabels
+                    contribution={a.contribution}
+                    candidateName={a.candidateName}
+                  />
+                </div>
+              )}
             </article>
           ))
         ) : (
           <Empty>Brak aplikacji spełniających kryteria.</Empty>
         )}
       </div>
+      {employer && own.some((a) => a.contribution) && (
+        <div className="screening-compare-bar mt-6" role="region" aria-label="Porównanie">
+          <p>
+            Wybrano do porównania: <strong>{selected.length}</strong> z {MAX_COMPARE}
+            {selected.length < 2
+              ? " · zaznacz co najmniej 2 osoby z kartą wkładu na tę samą ofertę"
+              : ` · ${own.find((a) => a.id === selected[0])?.jobTitle}`}
+          </p>
+          {selected.length >= 2 ? (
+            <Link
+              className={buttonVariants({ size: "sm" })}
+              to={{ pathname: "/app/kandydaci/porownanie", search: `?ids=${selected.join(",")}` }}
+            >
+              <Table2 aria-hidden="true" />
+              Porównaj w tabeli
+            </Link>
+          ) : (
+            <Button size="sm" disabled>
+              <Table2 aria-hidden="true" />
+              Porównaj w tabeli
+            </Button>
+          )}
+        </div>
+      )}
     </>
   );
 }

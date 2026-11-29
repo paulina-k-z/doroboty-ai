@@ -1,0 +1,1158 @@
+{
+  "questions": [
+    "Skąd wiesz, że ludzie z tego korzystają, a nie tylko mają dostęp?",
+    "Który krok pracy zespołu zmieniłeś? Jak wyglądał przed zmianą i po niej?"
+  ],
+  "criteria": [
+    {
+      "key": "own_action",
+      "label": "Własne działanie",
+      "checks": "Czy kandydat opisuje, co zrobił sam, a nie co zrobił zespół",
+      "interviewQuestion": "Co w tym było Twoje?"
+    },
+    {
+      "key": "usage_check",
+      "label": "Sposób sprawdzenia użycia",
+      "checks": "Czy podaje, jak sprawdził użycie (dane, ankieta, rozmowy) i z jakim wynikiem",
+      "interviewQuestion": "Jak sprawdziłeś, że ludzie z tego korzystają?"
+    },
+    {
+      "key": "failure",
+      "label": "Coś, co nie zadziałało",
+      "checks": "Czy opisuje konkretny problem i to, co z nim zrobił",
+      "interviewQuestion": "Co nie zadziałało i co z tym zrobiłeś?"
+    },
+    {
+      "key": "before_after",
+      "label": "Zmiana przed i po",
+      "checks": "Czy opisuje stan przed i po zmianie, z mierzalną różnicą",
+      "interviewQuestion": "Jak to wyglądało przed zmianą i co się poprawiło?"
+    },
+    {
+      "key": "own_decision",
+      "label": "Własna decyzja z alternatywą",
+      "checks": "Czy podaje decyzję podjętą samodzielnie i odrzuconą opcję",
+      "interviewQuestion": "Jaką decyzję podjąłeś sam i co jeszcze rozważałeś?"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "wdrozenia-ai-zgloszenia",
+      "title": "Specjalista/ka ds. wdrożeń AI w zespole obsługi zgłoszeń",
+      "team": "Zespół obsługi zgłoszeń",
+      "category": "apply",
+      "task": "Zmiana jednego kroku pracy lokalnego zespołu oraz sprawdzenie użycia",
+      "summary": "Pierwszy etap wdrożenia obejmuje jeden lokalny zespół obsługi zgłoszeń. Na przykładzie projektu sprawdzamy własny zakres kandydata, rezultat i ograniczenia. Poufne materiały można zastąpić opisem."
+    },
+    {
+      "id": "wdrozenia-ai-dokumenty",
+      "title": "Specjalista/ka ds. wdrożeń AI w zespole dokumentów operacyjnych",
+      "team": "Zespół dokumentów operacyjnych",
+      "category": "apply",
+      "task": "Zmiana jednego kroku pracy lokalnego zespołu oraz sprawdzenie użycia",
+      "summary": "Pierwszy etap obejmuje jeden lokalny zespół, który przygotowuje i sprawdza dokumenty operacyjne. Na przykładzie projektu sprawdzamy własny zakres kandydata, rezultat i ograniczenia. Poufne materiały można zastąpić opisem."
+    }
+  ],
+  "applications": [
+    {
+      "id": "zg-01",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Marta Wierzbicka",
+      "appliedAt": "2026-11-03T09:12:00Z",
+      "matchScore": 71,
+      "answer": "Chodzi o projekt z obszaru obsługi zgłoszeń. Zmieniłam krok przypisywania kategorii do nowego zgłoszenia: zamiast wybierać ją ręcznie z listy 40 pozycji, konsultant dostaje podpowiedź i ją zatwierdza lub poprawia. Konfigurację przygotował inżynier, a ja ustaliłam zasady, przeszkoliłam zespół i co tydzień sprawdzałam, jak z tego korzysta. Mogę pokazać opis zmiany z usuniętymi danymi klientów. Chcę wiedzieć, od którego zespołu zaczynamy i jaki będzie dostęp do danych.",
+      "portfolio": "Materiały: opis zmiany procesu, tygodniowe zestawienie użycia i notatki z rozmów z konsultantami. Dane klientów są usunięte. Link: https://projekty.example/podpowiedzi-kategorii/opis.",
+      "project": {
+        "title": "Podpowiedzi kategorii w kolejce zgłoszeń",
+        "categories": ["apply"],
+        "stage": "daily",
+        "role": "led",
+        "material": "usage",
+        "ownWork": "Opisałam obecny krok kategoryzacji, ustaliłam z kierowniczką zmiany zasady zatwierdzania podpowiedzi i przeszkoliłam 12 konsultantów. Co tydzień sprawdzałam w raporcie systemu zgłoszeń, ile podpowiedzi jest przyjmowanych bez zmian.",
+        "withOthers": "Inżynier z zespołu IT skonfigurował model i połączenie z systemem zgłoszeń. Kierowniczka zmiany zatwierdziła nowy sposób pracy i wyznaczyła osoby do pilotażu.",
+        "aiUse": "Model podpowiada kategorię na podstawie treści zgłoszenia. Konsultant zawsze ją zatwierdza albo zmienia, więc ostateczna decyzja zostaje po stronie człowieka."
+      },
+      "offerAnswers": [
+        "Po pierwszym tygodniu wyciągnęłam z systemu zgłoszeń raport: konsultanci przyjmowali 38% podpowiedzi, a pozostałe pomijali i wybierali kategorię ręcznie. Porozmawiałam z sześcioma osobami i okazało się, że podpowiedź pojawiała się dopiero po przewinięciu formularza. Poprosiłam inżyniera o przeniesienie jej nad listę kategorii i po dwóch tygodniach odsetek przyjętych podpowiedzi wzrósł do 71%. Raport sprawdzam co tydzień, a nie tylko liczbę osób z dostępem.",
+        "Zmieniłam krok przypisywania kategorii do nowego zgłoszenia. Przed zmianą konsultant wybierał kategorię z listy 40 pozycji, a co piąte zgłoszenie trafiało do złej kolejki i wracało. Po zmianie odsyłanych zgłoszeń jest 8% zamiast 20%, według tego samego raportu przed pilotażem i po nim. Sama przepisałam instrukcję kategoryzacji i przeszkoliłam dwunastu konsultantów. Rozważałam automatyczne przypisywanie przy wysokiej pewności modelu, ale odrzuciłam je, bo błędy w zgłoszeniach reklamacyjnych byłyby trudne do wychwycenia."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 1,
+          "evidence": "Sama przepisałam instrukcję kategoryzacji i przeszkoliłam dwunastu konsultantów."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "Po pierwszym tygodniu wyciągnęłam z systemu zgłoszeń raport: konsultanci przyjmowali 38% podpowiedzi, a pozostałe pomijali i wybierali kategorię ręcznie."
+        },
+        "failure": {
+          "met": true,
+          "question": 0,
+          "evidence": "okazało się, że podpowiedź pojawiała się dopiero po przewinięciu formularza. Poprosiłam inżyniera o przeniesienie jej nad listę kategorii"
+        },
+        "before_after": {
+          "met": true,
+          "question": 1,
+          "evidence": "Po zmianie odsyłanych zgłoszeń jest 8% zamiast 20%, według tego samego raportu przed pilotażem i po nim."
+        },
+        "own_decision": {
+          "met": true,
+          "question": 1,
+          "evidence": "Rozważałam automatyczne przypisywanie przy wysokiej pewności modelu, ale odrzuciłam je, bo błędy w zgłoszeniach reklamacyjnych byłyby trudne do wychwycenia."
+        }
+      },
+      "truth": {
+        "technicalDecision": "continue",
+        "kind": "tech_pick",
+        "sourceApplicationId": "app-003824"
+      }
+    },
+    {
+      "id": "zg-02",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Tomasz Grabowski",
+      "appliedAt": "2026-11-04T14:40:00Z",
+      "matchScore": 88,
+      "answer": "Prowadziłem wdrożenie asystenta AI w zespole obsługi zgłoszeń, z którego korzysta dziś ponad 500 użytkowników. Odpowiadałem za cały proces: od analizy potrzeb, przez pilotaż, po wdrożenie na co dzień. Regularnie sprawdzałem użycie i satysfakcję zespołu, a wyniki przedstawiałem zarządowi. Dzięki zmianie czas obsługi zgłoszenia skrócił się o 40%. Chętnie opowiem o szczegółach i o tym, jak mógłbym przenieść to doświadczenie do Państwa zespołu.",
+      "portfolio": "Materiały: prezentacja dla zarządu z wynikami wdrożenia i opis procesu. Dane są poufne, więc pokazuję wersję skróconą. Link: https://projekty.example/asystent-zgloszen/opis.",
+      "project": {
+        "title": "Asystent AI dla zespołu obsługi zgłoszeń",
+        "categories": ["apply", "lead"],
+        "stage": "daily",
+        "role": "led",
+        "material": "usage",
+        "ownWork": "Prowadziłem projekt i koordynowałem pracę zespołu. Przedstawiałem wyniki zarządowi.",
+        "withOthers": "Zespół projektowy przygotował rozwiązanie, przeprowadził szkolenia i zbierał dane o użyciu. Dostawca odpowiadał za model.",
+        "aiUse": "Asystent AI wspiera konsultantów w odpowiadaniu na zgłoszenia. Korzystaliśmy z nowoczesnego modelu językowego."
+      },
+      "offerAnswers": [
+        "Sprawdziłem użycie: z asystenta korzysta ponad 500 użytkowników, a zadowolenie zespołu jest bardzo wysokie. Zespół regularnie zbierał dane i przygotowywał raporty, które omawialiśmy na spotkaniach. Użycie rosło z miesiąca na miesiąc, co pokazuje, że rozwiązanie odpowiada na realne potrzeby.",
+        "Zmieniliśmy krok odpowiadania na zgłoszenia. Przed zmianą średni czas pierwszej odpowiedzi wynosił 6 godzin, a po zmianie spadł do 3,5 godziny według raportu działu. Na początku coś nie zadziałało w integracji, ale ostatecznie wszystko udało się uruchomić. Zdecydowałem, że wdrażamy rozwiązanie w całym dziale, i ta decyzja się sprawdziła."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": true,
+          "question": 1,
+          "evidence": "Przed zmianą średni czas pierwszej odpowiedzi wynosił 6 godzin, a po zmianie spadł do 3,5 godziny według raportu działu."
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "trap",
+        "sourceApplicationId": "app-020998"
+      }
+    },
+    {
+      "id": "zg-03",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Agnieszka Lis",
+      "appliedAt": "2026-11-05T08:25:00Z",
+      "matchScore": 79,
+      "answer": "Odpowiadałam za wdrożenie rozwiązań AI usprawniających pracę zespołu obsługi zgłoszeń. Łączę praktyczną znajomość narzędzi AI z pracą zespołową i orientacją na wynik. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład podczas rozmowy.",
+      "portfolio": "Materiały: prezentacja możliwych zastosowań AI i przykładowe prompty. Nie wszystkie materiały można opublikować. Link: https://projekty.example/zastosowania-ai-zgloszenia/opis.",
+      "project": {
+        "title": "Koncepcja zastosowań AI w obsłudze zgłoszeń",
+        "categories": ["apply"],
+        "stage": "concept",
+        "role": "supported",
+        "material": "demo",
+        "ownWork": "Przygotowałam opis możliwych zastosowań AI i prezentację dla zespołu. Uczestniczyłam w warsztatach z użytkownikami.",
+        "withOthers": "Wdrożenie prowadziła inna osoba. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi.",
+        "aiUse": "Testowałam różne narzędzia AI do tworzenia odpowiedzi i kategoryzacji zgłoszeń."
+      },
+      "offerAnswers": [
+        "Wiem, że użycie jest kluczowe dla sukcesu każdego wdrożenia. Dlatego zawsze dbam o to, aby rozwiązanie odpowiadało na rzeczywiste potrzeby użytkowników i było regularnie oceniane. Zbieranie opinii zespołu to dla mnie ważna część pracy.",
+        "Uczestniczyłam w usprawnianiu procesu obsługi zgłoszeń z wykorzystaniem AI. Rozwiązanie pozwoliło zespołowi pracować efektywniej i skupić się na bardziej wartościowych zadaniach. Przed wdrożeniem praca była bardziej czasochłonna."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "generic",
+        "sourceApplicationId": "app-036665"
+      }
+    },
+    {
+      "id": "zg-04",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Paweł Sobczak",
+      "appliedAt": "2026-11-06T16:05:00Z",
+      "matchScore": 64,
+      "answer": "Projekt dotyczył obsługi zgłoszeń o zwrotach. Wprowadziłem w zespole szablony pierwszej odpowiedzi, które model uzupełnia danymi ze zgłoszenia, a konsultant poprawia przed wysłaniem. Sprawdzałem, jak zespół z tego korzysta, w raporcie z systemu i w krótkich rozmowach. Model wybierał zespół IT, ja odpowiadałem za proces i szkolenie. Chcę poznać pierwszy zespół i dostęp do danych.",
+      "portfolio": "Materiały: opis zmiany procesu, zestawienie użycia z ośmiu tygodni i przykładowe szablony bez danych klientów. Link: https://projekty.example/szablony-zwroty/opis. Szczegóły pokażę na rozmowie.",
+      "project": {
+        "title": "Szablony pierwszej odpowiedzi do zgłoszeń o zwrotach",
+        "categories": ["apply"],
+        "stage": "daily",
+        "role": "led",
+        "material": "usage",
+        "ownWork": "Przygotowałem 9 szablonów na najczęstsze sprawy zwrotów, przeszkoliłem zespół i co tydzień sprawdzałem w raporcie, ile odpowiedzi powstaje z szablonu. Prowadziłem krótkie rozmowy z konsultantami o tym, co poprawiają.",
+        "withOthers": "Zespół IT podłączył model do systemu zgłoszeń i wybrał jego wersję. Liderka zespołu zgodziła się na pilotaż na jednej zmianie.",
+        "aiUse": "Model uzupełnia szablon danymi ze zgłoszenia, np. numerem zamówienia i terminem zwrotu. Konsultant czyta i poprawia każdą odpowiedź przed wysłaniem."
+      },
+      "offerAnswers": [
+        "W raporcie systemu zgłoszeń widać, czy odpowiedź powstała z szablonu. Po ośmiu tygodniach z szablonów korzystało 14 z 16 konsultantów, a 62% pierwszych odpowiedzi o zwrotach powstawało w ten sposób. Dwie osoby nie korzystały wcale, więc z nimi porozmawiałem: szablony były dla nich za długie. Skróciłem trzy najczęściej używane i jedna z tych osób zaczęła z nich korzystać.",
+        "Zmieniłem krok pisania pierwszej odpowiedzi do zgłoszenia o zwrocie. Wcześniej konsultant pisał ją od zera i szukał numeru zamówienia w drugim systemie, co zajmowało średnio 7 minut. Po zmianie średni czas spadł do 3 minut według pomiaru z systemu zgłoszeń. Sam przygotowałem wszystkie szablony i ustaliłem z liderką, które sprawy zostają bez szablonu."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 1,
+          "evidence": "Sam przygotowałem wszystkie szablony i ustaliłem z liderką, które sprawy zostają bez szablonu."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "Po ośmiu tygodniach z szablonów korzystało 14 z 16 konsultantów, a 62% pierwszych odpowiedzi o zwrotach powstawało w ten sposób."
+        },
+        "failure": {
+          "met": true,
+          "question": 0,
+          "evidence": "Dwie osoby nie korzystały wcale, więc z nimi porozmawiałem: szablony były dla nich za długie. Skróciłem trzy najczęściej używane"
+        },
+        "before_after": {
+          "met": true,
+          "question": 1,
+          "evidence": "Wcześniej konsultant pisał ją od zera i szukał numeru zamówienia w drugim systemie, co zajmowało średnio 7 minut. Po zmianie średni czas spadł do 3 minut według pomiaru z systemu zgłoszeń."
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "continue",
+        "kind": "tech_pick",
+        "sourceApplicationId": "app-004650"
+      }
+    },
+    {
+      "id": "zg-05",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Karolina Dudek",
+      "appliedAt": "2026-11-07T10:50:00Z",
+      "matchScore": 62,
+      "answer": "W projekcie tłumaczenia zgłoszeń od klientów zagranicznych wspierałam koordynatorkę wdrożenia. Prowadziłam szkolenia dla konsultantów i zbierałam ich uwagi. Decyzje o zakresie i narzędziu podejmowała koordynatorka. Mogę opowiedzieć o swojej części pracy i o tym, czego się nauczyłam.",
+      "portfolio": "Materiały: materiały szkoleniowe i zestawienie uwag konsultantów bez danych klientów. Link: https://projekty.example/tlumaczenia-zgloszen/opis.",
+      "project": {
+        "title": "Tłumaczenie zgłoszeń od klientów zagranicznych",
+        "categories": ["apply"],
+        "stage": "pilot",
+        "role": "supported",
+        "material": "usage",
+        "ownWork": "Przeprowadziłam cztery szkolenia dla konsultantów i zebrałam ich uwagi w jednym arkuszu.",
+        "withOthers": "Koordynatorka wdrożenia wybrała narzędzie i prowadziła pilotaż. Zespół IT odpowiadał za integrację z systemem zgłoszeń.",
+        "aiUse": "Model tłumaczy treść zgłoszenia na polski, a konsultant sprawdza tłumaczenie przy sprawach reklamacyjnych."
+      },
+      "offerAnswers": [
+        "Po szkoleniach zebrałam uwagi od 15 konsultantów w arkuszu i przekazałam je koordynatorce. Pełne dane analizowała koordynatorka, ale sama przejrzałam 40 zgłoszeń z jednego tygodnia: w 26 konsultanci użyli wbudowanego tłumaczenia, a w 14 nadal tłumaczyli ręcznie, najczęściej przy zgłoszeniach z załącznikami.",
+        "Krok tłumaczenia zgłoszeń zmienił się tak, że konsultant nie musi już kopiować treści do zewnętrznego tłumacza. Nie mierzyłam, ile czasu to oszczędza. Moja rola polegała głównie na szkoleniach."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Po szkoleniach zebrałam uwagi od 15 konsultantów w arkuszu i przekazałam je koordynatorce."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "sama przejrzałam 40 zgłoszeń z jednego tygodnia: w 26 konsultanci użyli wbudowanego tłumaczenia, a w 14 nadal tłumaczyli ręcznie"
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "other",
+        "sourceApplicationId": "app-020137"
+      }
+    },
+    {
+      "id": "zg-06",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Michał Zawadzki",
+      "appliedAt": "2026-11-08T13:30:00Z",
+      "matchScore": 74,
+      "answer": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze obsługi zgłoszeń. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Odpowiadałem za wdrożenie rozwiązań AI usprawniających pracę zespołu. Interesuje mnie dalszy rozwój i praca przy wdrożeniu odpowiadającym realnym potrzebom organizacji.",
+      "portfolio": "Materiały: nagranie demo chatbota i opis architektury. Link: https://projekty.example/demo-chatbot/opis. Warunki udostępnienia pozostałych materiałów chciałbym uzgodnić na rozmowie.",
+      "project": {
+        "title": "Demo chatbota do odpowiedzi na zgłoszenia",
+        "categories": ["apply", "build"],
+        "stage": "demo",
+        "role": "cocreated",
+        "material": "demo",
+        "ownWork": "Współtworzyłem demo chatbota, który odpowiada na proste pytania klientów. Przygotowałem zestaw przykładowych pytań do testów.",
+        "withOthers": "Programista zbudował chatbota, a kierownik zespołu ocenił demo.",
+        "aiUse": "Chatbot korzysta z modelu językowego i bazy przykładowych odpowiedzi."
+      },
+      "offerAnswers": [
+        "Rozwiązanie spotkało się z bardzo dobrym odbiorem zespołu i interesariuszy. Na prezentacji demo wiele osób wyraziło chęć korzystania z niego. Uważam, że to dobry sygnał, że narzędzie odpowiada na realne potrzeby.",
+        "Usprawniliśmy proces odpowiadania na powtarzalne pytania klientów. Dzięki AI zespół może szybciej reagować na zgłoszenia i lepiej wykorzystywać swój czas. Zmiana wpłynęła pozytywnie na jakość obsługi."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "generic",
+        "sourceApplicationId": "app-037718"
+      }
+    },
+    {
+      "id": "zg-07",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Joanna Kubiak",
+      "appliedAt": "2026-11-09T09:45:00Z",
+      "matchScore": 84,
+      "answer": "W projekcie automatycznych streszczeń zgłoszeń odpowiadałam za wdrożenie w zespole i sprawdzenie użycia. Rozwiązanie skróciło czas przekazywania spraw między zmianami i zostało bardzo dobrze przyjęte. Przygotowałam instrukcję dla konsultantów i prowadziłam spotkania z zespołem. Wiem, jak ważne jest mierzenie efektów i reagowanie na problemy. Chętnie pokażę materiały.",
+      "portfolio": "Materiały: instrukcja dla konsultantów i podsumowanie pilotażu. Część danych jest wewnętrzna. Link: https://projekty.example/streszczenia-zgloszen/opis.",
+      "project": {
+        "title": "Automatyczne streszczenia zgłoszeń",
+        "categories": ["apply"],
+        "stage": "pilot",
+        "role": "cocreated",
+        "material": "usage",
+        "ownWork": "Przygotowałam instrukcję korzystania ze streszczeń i prowadziłam spotkania z zespołem. Zbierałam uwagi konsultantów.",
+        "withOthers": "Zespół analityków przygotował streszczenia i mierzył wyniki. Kierownik działu zdecydował o pilotażu.",
+        "aiUse": "Model tworzy streszczenie historii zgłoszenia przy przekazaniu sprawy na kolejną zmianę."
+      },
+      "offerAnswers": [
+        "Sprawdziłam użycie w panelu administracyjnym: w pilotażu 34 z 40 konsultantów, czyli 85% zespołu, logowało się do narzędzia ze streszczeniami co najmniej raz w tygodniu. Przygotowałam instrukcję dla konsultantów, która opisuje, kiedy korzystać ze streszczenia, a kiedy czytać całą historię. Analitycy potwierdzili, że użycie było wysokie.",
+        "Zmienił się krok przekazywania spraw między zmianami. Przed i po wdrożeniu widać było dużą różnicę, bo przekazanie trwa teraz znacznie krócej. Coś nie zadziałało przy dłuższych zgłoszeniach, streszczenia bywały niepełne. Zdecydowałam, że streszczenia zostają w procesie, bo zespół je polubił."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Przygotowałam instrukcję dla konsultantów, która opisuje, kiedy korzystać ze streszczenia, a kiedy czytać całą historię."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "Sprawdziłam użycie w panelu administracyjnym: w pilotażu 34 z 40 konsultantów, czyli 85% zespołu, logowało się do narzędzia ze streszczeniami co najmniej raz w tygodniu."
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "trap",
+        "sourceApplicationId": "app-005282"
+      }
+    },
+    {
+      "id": "zg-08",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Bartosz Wróblewski",
+      "appliedAt": "2026-11-10T15:20:00Z",
+      "matchScore": 58,
+      "answer": "Projekt z obszaru obsługi zgłoszeń i wiedzy zespołu. Razem z analityczką wprowadziliśmy wyszukiwarkę, która podpowiada konsultantom fragment instrukcji do zgłoszenia. Ja odpowiadałem za wybór instrukcji, rozmowy z konsultantami i sprawdzanie użycia w pilotażu. Wdrożenie objęło jedną zmianę. Mogę opowiedzieć o roli pozostałych osób.",
+      "portfolio": "Materiały: opis procesu, notatki z rozmów i zestawienie wyszukiwań z pilotażu. Część instrukcji jest wewnętrzna, więc pokażę je jako opis. Link: https://projekty.example/baza-wiedzy-pilotaz/opis.",
+      "project": {
+        "title": "Wyszukiwarka odpowiedzi w bazie wiedzy dla konsultantów",
+        "categories": ["apply", "build"],
+        "stage": "pilot",
+        "role": "cocreated",
+        "material": "usage",
+        "ownWork": "Wybrałem 60 instrukcji, które trafiły do wyszukiwarki, i usunąłem nieaktualne. Przeprowadziłem rozmowy z konsultantami i co tydzień przeglądałem log wyszukiwań.",
+        "withOthers": "Analityczka przygotowała wyszukiwarkę i połączenie z bazą instrukcji. Kierownik zmiany wybrał osoby do pilotażu.",
+        "aiUse": "Model wyszukuje fragment instrukcji pasujący do treści zgłoszenia i pokazuje źródło. Konsultant sam decyduje, czy z niego skorzysta."
+      },
+      "offerAnswers": [
+        "Co tydzień przeglądałem log wyszukiwań: w pilotażu 9 z 11 konsultantów korzystało z wyszukiwarki co najmniej raz dziennie. Pytałem też trzy osoby na koniec zmiany, w jakich sprawach szukały instrukcji. Dostęp miało 30 osób, ale aktywnie korzystała tylko zmiana objęta pilotażem.",
+        "Zmieniłem krok szukania instrukcji przy trudniejszym zgłoszeniu. Wcześniej konsultant pytał kolegę albo przeglądał folder z dokumentami, teraz wpisuje treść zgłoszenia do wyszukiwarki. Konsultanci mówią, że jest szybciej, ale czasu nie mierzyliśmy. Sam zdecydowałem, że do wyszukiwarki trafi tylko 60 sprawdzonych instrukcji zamiast całego folderu, bo stare wersje dawały sprzeczne odpowiedzi."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Pytałem też trzy osoby na koniec zmiany, w jakich sprawach szukały instrukcji."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "Co tydzień przeglądałem log wyszukiwań: w pilotażu 9 z 11 konsultantów korzystało z wyszukiwarki co najmniej raz dziennie."
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": true,
+          "question": 1,
+          "evidence": "Sam zdecydowałem, że do wyszukiwarki trafi tylko 60 sprawdzonych instrukcji zamiast całego folderu, bo stare wersje dawały sprzeczne odpowiedzi."
+        }
+      },
+      "truth": {
+        "technicalDecision": "continue",
+        "kind": "tech_pick",
+        "sourceApplicationId": "app-020805"
+      }
+    },
+    {
+      "id": "zg-09",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Ewa Pietrzak",
+      "appliedAt": "2026-11-11T11:10:00Z",
+      "matchScore": 90,
+      "answer": "Odpowiadałam za wdrożenie rozwiązań AI usprawniających pracę zespołu i wspierających codzienną obsługę zgłoszeń. Łączę wiedzę o procesach z praktyczną znajomością narzędzi AI. Cenię współpracę z osobami technicznymi i biznesowymi oraz dbam o jakość efektów. Potrafię przełożyć potrzeby użytkowników na konkretne rozwiązania. Chętnie omówię szczegóły podczas rozmowy.",
+      "portfolio": "Materiały: zestaw promptów do klasyfikacji zgłoszeń i krótka prezentacja. Link: https://projekty.example/prompty-klasyfikacja/opis.",
+      "project": {
+        "title": "Prompty do klasyfikacji zgłoszeń",
+        "categories": ["apply"],
+        "stage": "demo",
+        "role": "supported",
+        "material": "demo",
+        "ownWork": "Napisałam zestaw promptów do klasyfikacji zgłoszeń i sprawdziłam je na przykładowych danych. Przygotowałam krótką prezentację dla zespołu.",
+        "withOthers": "Zespół IT ocenił, czy rozwiązanie da się podłączyć do systemu. Decyzję o wdrożeniu podejmował kierownik.",
+        "aiUse": "Używałam modelu językowego do przypisywania kategorii na podstawie treści zgłoszenia."
+      },
+      "offerAnswers": [
+        "Dbałam o to, aby rozwiązanie było przyjazne dla użytkowników i odpowiadało ich potrzebom. Zespół pozytywnie ocenił prezentację i uznał, że narzędzie może być przydatne. Kolejnym krokiem miało być szersze wdrożenie.",
+        "Rozwiązanie miało usprawnić krok klasyfikacji zgłoszeń. Napisałam 15 promptów i sprawdziłam je na 200 przykładowych zgłoszeniach z poprzedniego miesiąca. Zmiana przyczyniła się do zwiększenia efektywności zespołu."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 1,
+          "evidence": "Napisałam 15 promptów i sprawdziłam je na 200 przykładowych zgłoszeniach z poprzedniego miesiąca."
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "generic",
+        "sourceApplicationId": "app-035246"
+      }
+    },
+    {
+      "id": "zg-10",
+      "jobId": "wdrozenia-ai-zgloszenia",
+      "name": "Łukasz Malinowski",
+      "appliedAt": "2026-11-12T17:35:00Z",
+      "matchScore": 67,
+      "answer": "Sam zbudowałem demo, które tworzy podsumowanie rozmowy telefonicznej i proponuje kategorię zgłoszenia. Pokazałem je zespołowi obsługi zgłoszeń, ale projekt nie przeszedł do pilotażu z powodu braku zgody na nagrywanie rozmów. Mogę pokazać demo na danych testowych i opowiedzieć, czego się nauczyłem.",
+      "portfolio": "Materiały: nagranie demo na syntetycznych rozmowach i opis decyzji projektowych. Link: https://projekty.example/podsumowania-rozmow/demo.",
+      "project": {
+        "title": "Demo podsumowań rozmów telefonicznych",
+        "categories": ["apply", "build"],
+        "stage": "demo",
+        "role": "led",
+        "material": "demo",
+        "ownWork": "Przygotowałem demo od początku: przykładowe rozmowy, prompty i prosty formularz. Pokazałem je zespołowi i zebrałem uwagi.",
+        "withOthers": "Kierowniczka zespołu oceniła demo, a dział prawny wstrzymał pilotaż do czasu zgody na nagrywanie rozmów.",
+        "aiUse": "Model zamienia transkrypcję rozmowy na krótkie podsumowanie i proponuje kategorię zgłoszenia."
+      },
+      "offerAnswers": [
+        "Nie wiem, czy ludzie by z tego korzystali, bo projekt zatrzymał się na demo. Pokazałem je ośmiu konsultantom i większość uznała podsumowania za przydatne, ale to była tylko prezentacja. Na prezentacji okazało się, że przy rozmowach z przerwami model mieszał wypowiedzi klienta i konsultanta, więc dodałem w demo podział na mówiących i ponownie pokazałem je tym samym osobom.",
+        "Nie zmieniłem jeszcze kroku pracy zespołu, bo demo nie weszło do pilotażu. Zaplanowałem zmianę kroku notowania po rozmowie telefonicznej. Sam zdecydowałem, że demo będzie działać na syntetycznych rozmowach, zamiast czekać na zgodę na prawdziwe nagrania, bo chciałem szybko sprawdzić pomysł z zespołem."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Pokazałem je ośmiu konsultantom i większość uznała podsumowania za przydatne, ale to była tylko prezentacja."
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": true,
+          "question": 0,
+          "evidence": "Na prezentacji okazało się, że przy rozmowach z przerwami model mieszał wypowiedzi klienta i konsultanta, więc dodałem w demo podział na mówiących i ponownie pokazałem je tym samym osobom."
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": true,
+          "question": 1,
+          "evidence": "Sam zdecydowałem, że demo będzie działać na syntetycznych rozmowach, zamiast czekać na zgodę na prawdziwe nagrania"
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "other",
+        "sourceApplicationId": "app-004483"
+      }
+    },
+    {
+      "id": "dok-01",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Rafał Kaczmarek",
+      "appliedAt": "2026-11-05T12:15:00Z",
+      "matchScore": 92,
+      "answer": "Odpowiadałem za wdrożenie rozwiązań AI usprawniających pracę zespołu w obszarze dokumentów operacyjnych. Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład.",
+      "portfolio": "Materiały: slajdy koncepcji i przykładowe prompty. Publiczny opis nie zawiera wszystkich szczegółów. Link: https://projekty.example/automatyzacja-dokumentow/koncepcja.",
+      "project": {
+        "title": "Koncepcja automatyzacji dokumentów operacyjnych",
+        "categories": ["apply"],
+        "stage": "concept",
+        "role": "supported",
+        "material": "demo",
+        "ownWork": "Przygotowałem opis możliwych zastosowań AI w dokumentach operacyjnych i prezentację dla zespołu.",
+        "withOthers": "Wdrożenie prowadziła inna osoba. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami.",
+        "aiUse": "Sprawdzałem, jak modele językowe radzą sobie z porządkowaniem i streszczaniem dokumentów."
+      },
+      "offerAnswers": [
+        "Kluczowe jest, aby rozwiązanie odpowiadało na rzeczywiste potrzeby użytkowników. Dlatego dbałem o regularną komunikację z zespołem i zbieranie informacji zwrotnej. Użytkownicy docenili możliwości, jakie daje AI.",
+        "Usprawniliśmy proces pracy z dokumentami operacyjnymi dzięki wykorzystaniu AI. Zespół zyskał więcej czasu na zadania wymagające analizy. Rozwiązanie przyczyniło się do poprawy jakości dokumentów."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "generic",
+        "sourceApplicationId": "app-038476"
+      }
+    },
+    {
+      "id": "dok-02",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Natalia Szulc",
+      "appliedAt": "2026-11-06T09:40:00Z",
+      "matchScore": 69,
+      "answer": "Projekt dotyczył dokumentów operacyjnych w magazynie. Zmieniłam krok sprawdzania kompletności protokołów przyjęcia towaru: model wskazuje brakujące pola, a pracownik je uzupełnia przed zamknięciem dokumentu. Inżynier podłączył model, a ja ustaliłam listę pól, przeszkoliłam zespół i mierzyłam użycie. Chcę poznać pierwszy zespół i zakres dostępu do dokumentów.",
+      "portfolio": "Materiały: opis zmiany procesu, zestawienie użycia i notatki z rozmów z pracownikami. Przykładowe protokoły są zanonimizowane. Link: https://projekty.example/protokoly-przyjecia/opis.",
+      "project": {
+        "title": "Sprawdzanie kompletności protokołów przyjęcia towaru",
+        "categories": ["apply"],
+        "stage": "daily",
+        "role": "led",
+        "material": "usage",
+        "ownWork": "Ustaliłam z kierownikiem magazynu listę 14 obowiązkowych pól, przeszkoliłam 9 osób i co tydzień porównywałam liczbę protokołów zwróconych do poprawy.",
+        "withOthers": "Inżynier podłączył model do systemu dokumentów. Kierownik magazynu zatwierdził nową listę pól.",
+        "aiUse": "Model czyta protokół i wskazuje puste lub niespójne pola. Pracownik sam je uzupełnia, model niczego nie wpisuje."
+      },
+      "offerAnswers": [
+        "System zapisuje, czy przed zamknięciem protokołu ktoś otworzył listę braków. Po miesiącu działo się tak przy 83% protokołów, ale na nocnej zmianie tylko przy 40%. Pojechałam na dwie nocne zmiany i zobaczyłam, że skanery tam nie wyświetlały listy braków. Zgłosiłam to, a po poprawce nocna zmiana doszła do 78%.",
+        "Zmieniłam krok sprawdzania kompletności protokołu przyjęcia towaru. Przed zmianą kontroler zwracał do poprawy 31% protokołów, po trzech miesiącach zwraca 9%, licząc z rejestru zwrotów. Sama ustaliłam listę 14 obowiązkowych pól i przeszkoliłam obie zmiany. Rozważałam, żeby model sam uzupełniał brakujące pola, ale wybrałam tylko wskazywanie braków, bo pracownik musi potwierdzić dane z dostawy."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 1,
+          "evidence": "Sama ustaliłam listę 14 obowiązkowych pól i przeszkoliłam obie zmiany."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "Po miesiącu działo się tak przy 83% protokołów, ale na nocnej zmianie tylko przy 40%."
+        },
+        "failure": {
+          "met": true,
+          "question": 0,
+          "evidence": "Pojechałam na dwie nocne zmiany i zobaczyłam, że skanery tam nie wyświetlały listy braków. Zgłosiłam to, a po poprawce nocna zmiana doszła do 78%."
+        },
+        "before_after": {
+          "met": true,
+          "question": 1,
+          "evidence": "Przed zmianą kontroler zwracał do poprawy 31% protokołów, po trzech miesiącach zwraca 9%, licząc z rejestru zwrotów."
+        },
+        "own_decision": {
+          "met": true,
+          "question": 1,
+          "evidence": "Rozważałam, żeby model sam uzupełniał brakujące pola, ale wybrałam tylko wskazywanie braków, bo pracownik musi potwierdzić dane z dostawy."
+        }
+      },
+      "truth": {
+        "technicalDecision": "continue",
+        "kind": "tech_pick",
+        "sourceApplicationId": "app-037500"
+      }
+    },
+    {
+      "id": "dok-03",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Damian Ostrowski",
+      "appliedAt": "2026-11-07T15:55:00Z",
+      "matchScore": 86,
+      "answer": "Prowadziłem transformację obiegu dokumentów operacyjnych z wykorzystaniem AI w kilku działach. Sprawdziłem użycie na każdym etapie, a rozwiązanie objęło ponad 500 użytkowników. Czas przygotowania dokumentów skrócił się o połowę, a liczba błędów znacząco spadła. Zdecydowałem o kierunku wdrożenia i odpowiadałem za komunikację z zarządem. Chętnie opowiem, jak mógłbym wykorzystać to doświadczenie u Państwa.",
+      "portfolio": "Materiały: prezentacja z wynikami transformacji i opis programu. Szczegóły są poufne. Link: https://projekty.example/transformacja-dokumentow/opis.",
+      "project": {
+        "title": "Transformacja obiegu dokumentów z AI",
+        "categories": ["apply", "lead"],
+        "stage": "daily",
+        "role": "led",
+        "material": "usage",
+        "ownWork": "Prowadziłem program i odpowiadałem za komunikację z zarządem. Ustalałem priorytety dla zespołu.",
+        "withOthers": "Zespół wdrożeniowy przygotował narzędzia, przeszkolił użytkowników i zbierał dane. Zewnętrzny dostawca dostarczył model.",
+        "aiUse": "AI generuje i porządkuje dokumenty operacyjne. Korzystaliśmy z najnowszych modeli językowych."
+      },
+      "offerAnswers": [
+        "Sprawdziłem użycie na każdym etapie projektu. Rozwiązanie ma ponad 500 aktywnych użytkowników, a wskaźniki adopcji są bardzo dobre. Zespół wdrożeniowy prowadził regularne ankiety, które potwierdziły wysokie zadowolenie.",
+        "Zmieniliśmy krok przygotowywania dokumentów w kilku działach. Przed wdrożeniem przygotowanie jednego dokumentu zajmowało średnio 40 minut, a po wdrożeniu 20 minut według zestawienia z kwartalnego raportu. Coś nie zadziałało przy pierwszej wersji, ale szybko to naprawiliśmy. Zdecydowałem, że skalujemy rozwiązanie na kolejne działy."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": true,
+          "question": 1,
+          "evidence": "Przed wdrożeniem przygotowanie jednego dokumentu zajmowało średnio 40 minut, a po wdrożeniu 20 minut według zestawienia z kwartalnego raportu."
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "trap",
+        "sourceApplicationId": "app-019614"
+      }
+    },
+    {
+      "id": "dok-04",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Zofia Jabłońska",
+      "appliedAt": "2026-11-08T10:20:00Z",
+      "matchScore": 55,
+      "answer": "W projekcie klasyfikacji faktur korygujących wspierałam kierownika wdrożenia. Przygotowałam zestaw przykładowych dokumentów do testów i prowadziłam rejestr błędów z pilotażu. Decyzje o zakresie i narzędziu podejmował kierownik. Chętnie opowiem o swojej części pracy i o tym, czego się nauczyłam.",
+      "portfolio": "Materiały: opis mojej części pracy i fragment rejestru błędów bez danych kontrahentów. Link: https://projekty.example/faktury-korygujace/opis.",
+      "project": {
+        "title": "Klasyfikacja faktur korygujących",
+        "categories": ["apply"],
+        "stage": "pilot",
+        "role": "supported",
+        "material": "usage",
+        "ownWork": "Przygotowałam 120 przykładowych dokumentów do testów i prowadziłam rejestr błędów klasyfikacji w pilotażu.",
+        "withOthers": "Kierownik wdrożenia wybrał narzędzie i decydował o zakresie. Księgowe z zespołu korzystały z narzędzia w pilotażu.",
+        "aiUse": "Model przypisuje fakturę korygującą do jednego z sześciu typów, a księgowa zatwierdza wynik."
+      },
+      "offerAnswers": [
+        "Prowadziłam rejestr błędów klasyfikacji i co tydzień przekazywałam go kierownikowi wdrożenia. Pełnych danych o użyciu nie analizowałam, ale przez dwa tygodnie liczyłam w rejestrze, ile faktur księgowe zatwierdziły z propozycją modelu: 112 ze 150, resztę klasyfikowały ręcznie. Wiem tylko, że w pilotażu brały udział cztery księgowe.",
+        "Zmienił się krok przypisywania typu faktury korygującej. Wcześniej robiła to księgowa ręcznie, teraz zatwierdza propozycję modelu. Nie znam wyników porównania, bo podsumowanie przygotowywał kierownik."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Prowadziłam rejestr błędów klasyfikacji i co tydzień przekazywałam go kierownikowi wdrożenia."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "przez dwa tygodnie liczyłam w rejestrze, ile faktur księgowe zatwierdziły z propozycją modelu: 112 ze 150, resztę klasyfikowały ręcznie"
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "other",
+        "sourceApplicationId": "app-017080"
+      }
+    },
+    {
+      "id": "dok-05",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Krzysztof Baran",
+      "appliedAt": "2026-11-09T14:10:00Z",
+      "matchScore": 75,
+      "answer": "Projekt z obszaru kontroli dokumentacji. Z analityczką wprowadziliśmy narzędzie, które odczytuje numery partii i daty z dokumentów reklamacyjnych do rejestru. Ja odpowiadałem za wdrożenie w zespole, szkolenie i sprawdzanie użycia, a analityczka za przygotowanie narzędzia. Pilotaż objął jeden zespół. Mogę omówić podział pracy na rozmowie.",
+      "portfolio": "Materiały: opis procesu, notatki z obserwacji pracy i zestawienie użycia z pilotażu. Link: https://projekty.example/numery-partii/opis.",
+      "project": {
+        "title": "Odczyt numerów partii z dokumentów reklamacyjnych",
+        "categories": ["apply"],
+        "stage": "pilot",
+        "role": "cocreated",
+        "material": "usage",
+        "ownWork": "Przeszkoliłem siedem osób, przez dwa dni obserwowałem pracę przy rejestrze i co tydzień sprawdzałem, ile rekordów powstało z pomocą narzędzia.",
+        "withOthers": "Analityczka przygotowała narzędzie i dobrała model. Kierowniczka zespołu ustaliła, które dokumenty wchodzą do pilotażu.",
+        "aiUse": "Model odczytuje numer partii i datę z zeskanowanego dokumentu, a pracownik potwierdza je przed zapisem do rejestru."
+      },
+      "offerAnswers": [
+        "Co tydzień porównywałem w rejestrze rekordy dodane przez narzędzie z wszystkimi nowymi rekordami: w czwartym tygodniu było to 64%. Siedziałem też przy pracy zespołu przez dwa dni, żeby zobaczyć, kiedy ktoś pomija narzędzie. Okazało się, że przy skanach ze starych drukarek odczyt był błędny, więc razem z analityczką dodaliśmy ostrzeżenie o niskiej jakości skanu i instrukcję ponownego skanowania.",
+        "Zmieniliśmy krok przepisywania numerów partii z dokumentów reklamacyjnych do rejestru. Wcześniej robiło się to ręcznie, teraz pracownik tylko potwierdza odczytane dane. Zespół mówi, że jest szybciej i mniej pomyłek, ale nie mamy jeszcze porównania z okresem przed pilotażem."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Siedziałem też przy pracy zespołu przez dwa dni, żeby zobaczyć, kiedy ktoś pomija narzędzie."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "Co tydzień porównywałem w rejestrze rekordy dodane przez narzędzie z wszystkimi nowymi rekordami: w czwartym tygodniu było to 64%."
+        },
+        "failure": {
+          "met": true,
+          "question": 0,
+          "evidence": "Okazało się, że przy skanach ze starych drukarek odczyt był błędny, więc razem z analityczką dodaliśmy ostrzeżenie o niskiej jakości skanu"
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "continue",
+        "kind": "tech_pick",
+        "sourceApplicationId": "app-005538"
+      }
+    },
+    {
+      "id": "dok-06",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Weronika Czarnecka",
+      "appliedAt": "2026-11-10T08:30:00Z",
+      "matchScore": 77,
+      "answer": "W dotychczasowej pracy rozwijałam kompetencje potrzebne do wdrożeń AI w obszarze kontroli dokumentacji. Uczestniczyłam w przygotowaniu rozwiązania, uwzględniając potrzeby użytkowników i ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi oraz porządkować zadania. Odpowiadałam za wdrożenie rozwiązań AI usprawniających pracę zespołu.",
+      "portfolio": "Materiały: nagranie demo i opis rozwiązania. Link: https://projekty.example/streszczenia-dokumentacji/demo. Pozostałe materiały mogę omówić na rozmowie.",
+      "project": {
+        "title": "Demo streszczeń dokumentacji technicznej",
+        "categories": ["apply", "build"],
+        "stage": "demo",
+        "role": "cocreated",
+        "material": "demo",
+        "ownWork": "Współtworzyłam demo, które streszcza dokumentację techniczną. Przygotowałam przykładowe dokumenty do testów.",
+        "withOthers": "Programista zbudował demo, a kierowniczka zespołu je oceniła.",
+        "aiUse": "Model tworzy krótkie streszczenie długiego dokumentu technicznego."
+      },
+      "offerAnswers": [
+        "Demo zostało bardzo dobrze ocenione przez zespół i interesariuszy. Wiele osób chciało z niego korzystać w codziennej pracy. To pokazuje, że rozwiązanie ma duży potencjał.",
+        "Rozwiązanie usprawniło pracę z obszerną dokumentacją. Zespół może szybciej znaleźć potrzebne informacje i podejmować lepsze decyzje. Zmiana miała pozytywny wpływ na efektywność."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "generic",
+        "sourceApplicationId": "app-036555"
+      }
+    },
+    {
+      "id": "dok-07",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Adam Michalski",
+      "appliedAt": "2026-11-11T16:45:00Z",
+      "matchScore": 66,
+      "answer": "Sam zbudowałem demo, które porównuje dwie wersje umowy z dostawcą i wypisuje zmienione zapisy. Pokazałem je zespołowi dokumentów operacyjnych, ale projekt czeka na decyzję o budżecie. Mogę pokazać demo na przykładowych umowach i omówić swoje decyzje.",
+      "portfolio": "Materiały: nagranie demo na fikcyjnych umowach i opis decyzji projektowych. Link: https://projekty.example/porownanie-umow/demo.",
+      "project": {
+        "title": "Demo porównywania wersji umów z dostawcami",
+        "categories": ["apply", "build"],
+        "stage": "demo",
+        "role": "led",
+        "material": "demo",
+        "ownWork": "Przygotowałem demo od początku: przykładowe umowy, prompty i prosty widok porównania. Po prezentacji zebrałem uwagi od zespołu.",
+        "withOthers": "Kierowniczka zespołu oceniła demo. O budżecie na pilotaż decyduje dział zakupów.",
+        "aiUse": "Model porównuje dwie wersje umowy i opisuje zmienione zapisy prostym językiem."
+      },
+      "offerAnswers": [
+        "Nie wiem jeszcze, czy ludzie będą z tego korzystać, bo nie było pilotażu. Po prezentacji zebrałem uwagi od sześciu osób z zespołu i dopisałem do demo oznaczanie zmian w karach umownych, o które pytały najczęściej. Przy pierwszej prezentacji demo nie rozpoznawało zmian w załącznikach skanowanych jako obraz, więc dodałem ostrzeżenie o nieobsługiwanym załączniku, zamiast pokazywać pusty wynik.",
+        "Krok pracy zespołu jeszcze się nie zmienił. Dziś umowy porównuje się ręcznie, wiersz po wierszu. Sam zdecydowałem, że demo pokazuje tylko zmienione zapisy z odnośnikiem do oryginału, zamiast generować całe streszczenie umowy, bo prawnik i tak musi przeczytać zmieniony fragment."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Po prezentacji zebrałem uwagi od sześciu osób z zespołu i dopisałem do demo oznaczanie zmian w karach umownych"
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": true,
+          "question": 0,
+          "evidence": "Przy pierwszej prezentacji demo nie rozpoznawało zmian w załącznikach skanowanych jako obraz, więc dodałem ostrzeżenie o nieobsługiwanym załączniku, zamiast pokazywać pusty wynik."
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": true,
+          "question": 1,
+          "evidence": "Sam zdecydowałem, że demo pokazuje tylko zmienione zapisy z odnośnikiem do oryginału, zamiast generować całe streszczenie umowy"
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "other",
+        "sourceApplicationId": "app-003381"
+      }
+    },
+    {
+      "id": "dok-08",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Aleksandra Wilk",
+      "appliedAt": "2026-11-12T11:05:00Z",
+      "matchScore": 81,
+      "answer": "W projekcie asystenta do raportów zmianowych odpowiadałam za wdrożenie w zespole i sprawdzenie, czy ludzie z niego korzystają. Narzędzie zostało świetnie przyjęte i znacząco skróciło pracę nad raportami. Przygotowałam szablon raportu i prowadziłam szkolenia. Zależy mi na mierzalnych efektach i szybkim reagowaniu na problemy.",
+      "portfolio": "Materiały: szablon raportu zmianowego i podsumowanie pilotażu. Link: https://projekty.example/raporty-zmianowe/opis.",
+      "project": {
+        "title": "Asystent do raportów zmianowych",
+        "categories": ["apply"],
+        "stage": "pilot",
+        "role": "cocreated",
+        "material": "usage",
+        "ownWork": "Przygotowałam szablon raportu zmianowego i przeprowadziłam szkolenia. Zbierałam opinie użytkowników.",
+        "withOthers": "Zespół analityczny przygotował asystenta i liczył wyniki pilotażu. Kierownik zakładu wybrał zespół pilotażowy.",
+        "aiUse": "Asystent tworzy raport zmianowy z notatek brygadzisty."
+      },
+      "offerAnswers": [
+        "Sprawdziłam użycie w ankiecie po miesiącu: 27 z 30 brygadzistów potwierdziło, że ma dostęp do asystenta i wie, jak go uruchomić, a 90% oceniło go dobrze. Przygotowałam szablon raportu zmianowego, z którego asystent tworzy dokument, i przeszkoliłam z niego brygadzistów. Wyniki potwierdził zespół analityczny.",
+        "Zmienił się krok przygotowywania raportu zmianowego. Przed i po zmianie widać wyraźną poprawę, bo raporty powstają szybciej i są bardziej uporządkowane. Coś nie zadziałało przy nietypowych zmianach. Zdecydowałam, że asystent zostaje w zespole na stałe."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Przygotowałam szablon raportu zmianowego, z którego asystent tworzy dokument, i przeszkoliłam z niego brygadzistów."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "Sprawdziłam użycie w ankiecie po miesiącu: 27 z 30 brygadzistów potwierdziło, że ma dostęp do asystenta i wie, jak go uruchomić, a 90% oceniło go dobrze."
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "trap",
+        "sourceApplicationId": "app-020272"
+      }
+    },
+    {
+      "id": "dok-09",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Jakub Sikora",
+      "appliedAt": "2026-11-13T13:25:00Z",
+      "matchScore": 61,
+      "answer": "Projekt z obszaru dokumentów operacyjnych. Zmieniłem sposób aktualizowania instrukcji stanowiskowych: model przygotowuje wersję roboczą na podstawie notatki o zmianie procesu, a autor ją poprawia i zatwierdza. Prowadziłem pilotaż w jednym zespole, sam wybrałem dokumenty i mierzyłem użycie. Model wybierał zespół IT.",
+      "portfolio": "Materiały: opis zmiany procesu, przykładowa instrukcja przed zmianą i po niej oraz zestawienie użycia z pilotażu. Link: https://projekty.example/instrukcje-stanowiskowe/opis.",
+      "project": {
+        "title": "Wersje robocze instrukcji stanowiskowych",
+        "categories": ["apply"],
+        "stage": "pilot",
+        "role": "led",
+        "material": "usage",
+        "ownWork": "Wybrałem 25 instrukcji do pilotażu, przygotowałem wzór notatki o zmianie i co dwa tygodnie sprawdzałem w rejestrze dokumentów, ile wersji powstało z pomocą modelu.",
+        "withOthers": "Zespół IT wybrał model i przygotował formularz. Kierowniczka jakości zatwierdzała każdą instrukcję.",
+        "aiUse": "Model tworzy wersję roboczą instrukcji z notatki o zmianie. Autor zawsze ją poprawia, a kierowniczka jakości zatwierdza."
+      },
+      "offerAnswers": [
+        "W rejestrze dokumentów widać, która wersja powstała z wersji roboczej modelu. W ciągu dwóch miesięcy pilotażu 19 z 25 aktualizacji zaczęło się od wersji roboczej. Zapytałem też pięciu autorów, które poprawki robią najczęściej, żeby wiedzieć, czy model nie tylko jest dostępny, ale faktycznie oszczędza pracę.",
+        "Zmieniłem krok przygotowania pierwszej wersji aktualizowanej instrukcji. Przed zmianą aktualizacja od notatki do zatwierdzenia trwała średnio 12 dni roboczych, w pilotażu 5 dni, według dat w rejestrze dokumentów. Sam zdecydowałem, że pilotaż obejmie tylko instrukcje stanowiskowe, a nie procedury bezpieczeństwa, bo te wymagają dodatkowego zatwierdzenia i opóźniłyby wynik."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 0,
+          "evidence": "Zapytałem też pięciu autorów, które poprawki robią najczęściej, żeby wiedzieć, czy model nie tylko jest dostępny, ale faktycznie oszczędza pracę."
+        },
+        "usage_check": {
+          "met": true,
+          "question": 0,
+          "evidence": "W ciągu dwóch miesięcy pilotażu 19 z 25 aktualizacji zaczęło się od wersji roboczej."
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": true,
+          "question": 1,
+          "evidence": "Przed zmianą aktualizacja od notatki do zatwierdzenia trwała średnio 12 dni roboczych, w pilotażu 5 dni, według dat w rejestrze dokumentów."
+        },
+        "own_decision": {
+          "met": true,
+          "question": 1,
+          "evidence": "Sam zdecydowałem, że pilotaż obejmie tylko instrukcje stanowiskowe, a nie procedury bezpieczeństwa, bo te wymagają dodatkowego zatwierdzenia i opóźniłyby wynik."
+        }
+      },
+      "truth": {
+        "technicalDecision": "continue",
+        "kind": "tech_pick",
+        "sourceApplicationId": "app-005299"
+      }
+    },
+    {
+      "id": "dok-10",
+      "jobId": "wdrozenia-ai-dokumenty",
+      "name": "Monika Zając",
+      "appliedAt": "2026-11-14T10:00:00Z",
+      "matchScore": 72,
+      "answer": "Odpowiadałam za wdrożenie rozwiązań AI usprawniających pracę zespołu dokumentów operacyjnych. Łączę wiedzę o procesach z praktyczną znajomością narzędzi AI i dbam o jakość efektów. Potrafię przełożyć potrzeby użytkowników na konkretne rozwiązania. Chętnie omówię swój wkład podczas rozmowy.",
+      "portfolio": "Materiały: zestaw promptów i wyniki testów na przykładowych dokumentach. Link: https://projekty.example/listy-przewozowe/prompty.",
+      "project": {
+        "title": "Prompty do sprawdzania listów przewozowych",
+        "categories": ["apply"],
+        "stage": "demo",
+        "role": "supported",
+        "material": "demo",
+        "ownWork": "Napisałam prompty do sprawdzania listów przewozowych i przetestowałam je na przykładowych dokumentach.",
+        "withOthers": "Zespół IT ocenił możliwość integracji. Decyzję o wdrożeniu podejmowała kierowniczka.",
+        "aiUse": "Model porównuje dane z listu przewozowego z zamówieniem i wskazuje różnice."
+      },
+      "offerAnswers": [
+        "Zespół z zainteresowaniem przyjął rozwiązanie i uznał je za przydatne. Dbałam o to, aby narzędzie było proste w obsłudze. Kolejnym krokiem miało być szersze wdrożenie.",
+        "Rozwiązanie miało usprawnić krok sprawdzania listów przewozowych. Napisałam 12 promptów i przetestowałam je na 150 przykładowych listach przewozowych z jednego miesiąca. Zmiana przyczyniła się do większej efektywności zespołu."
+      ],
+      "evaluations": {
+        "own_action": {
+          "met": true,
+          "question": 1,
+          "evidence": "Napisałam 12 promptów i przetestowałam je na 150 przykładowych listach przewozowych z jednego miesiąca."
+        },
+        "usage_check": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "failure": {
+          "met": false,
+          "question": 0,
+          "evidence": ""
+        },
+        "before_after": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        },
+        "own_decision": {
+          "met": false,
+          "question": 1,
+          "evidence": ""
+        }
+      },
+      "truth": {
+        "technicalDecision": "reject",
+        "kind": "generic",
+        "sourceApplicationId": "app-037020"
+      }
+    }
+  ]
+}

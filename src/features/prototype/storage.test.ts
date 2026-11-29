@@ -69,3 +69,18 @@ describe("browser persistence and recovery", () => {
     }
   });
 });
+
+describe("legacy saves without contribution-card fields", () => {
+  it("adds seeded offer questions and projects only where the field is absent", () => {
+    const legacy = JSON.parse(serializeState(initialState()));
+    for (const job of legacy.jobs) delete job.screening;
+    for (const person of legacy.people) delete person.projects;
+    legacy.jobs[0].screening = null;
+    const migrated = parseState(JSON.stringify(legacy));
+    expect(
+      migrated.jobs.find((j) => j.slug === "ai-operations-specialist")?.screening,
+    ).toBeTruthy();
+    expect(migrated.jobs[0].screening).toBeNull();
+    expect(migrated.people.find((p) => p.id === "candidate-anna")!.projects.length).toBe(1);
+  });
+});

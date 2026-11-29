@@ -1,10 +1,12 @@
 import type { ReactNode, Ref } from "react";
+import type { LinkProps } from "react-router";
 import { BackLink } from "@/components/back-link";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { RecordSheet } from "@/components/record-sheet";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
 import { stageLabels, type Application, type Stage } from "./model";
+import { ContributionSection } from "@/features/contribution-card/contribution-view";
 
 type RecordEvent = { stage: Stage; at: string; note?: string };
 const dateFormat = new Intl.DateTimeFormat("pl-PL", {
@@ -21,10 +23,20 @@ export function ApplicationRecord({
   statusRef,
   children,
   footer,
+  backTo,
+  backLabel,
 }: {
   application: Pick<
     Application,
-    "candidateId" | "candidateName" | "jobTitle" | "stage" | "answer" | "cv" | "score" | "summary"
+    | "candidateId"
+    | "candidateName"
+    | "jobTitle"
+    | "stage"
+    | "answer"
+    | "cv"
+    | "score"
+    | "summary"
+    | "contribution"
   >;
   companyName: string;
   audience: "candidate" | "employer";
@@ -32,6 +44,9 @@ export function ApplicationRecord({
   statusRef?: Ref<HTMLSpanElement>;
   children?: ReactNode;
   footer?: ReactNode;
+  /** Employer context return (offer applications list); defaults to the role list. */
+  backTo?: LinkProps["to"];
+  backLabel?: string;
 }) {
   const candidate = audience === "candidate";
   const title = candidate ? application.jobTitle : application.candidateName;
@@ -41,8 +56,8 @@ export function ApplicationRecord({
     <article className="recruiting-record">
       <header className="recruiting-header">
         <nav aria-label="Ścieżka nawigacji" className="record-breadcrumb">
-          <BackLink to={candidate ? "/app/aplikacje" : "/app/kandydaci"}>
-            {candidate ? "Moje aplikacje" : "Kandydaci"}
+          <BackLink to={backTo ?? (candidate ? "/app/aplikacje" : "/app/kandydaci")}>
+            {backLabel ?? (candidate ? "Moje aplikacje" : "Kandydaci")}
           </BackLink>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{title}</span>
@@ -68,6 +83,20 @@ export function ApplicationRecord({
         <RecordSheet
           label={candidate ? "Twoja wysłana aplikacja" : "Materiały kandydata"}
           sections={[
+            ...(application.contribution
+              ? [
+                  {
+                    value: "contribution",
+                    label: "Karta projektu",
+                    content: (
+                      <ContributionSection
+                        contribution={application.contribution}
+                        audience={audience}
+                      />
+                    ),
+                  },
+                ]
+              : []),
             {
               value: "answer",
               label: "Odpowiedź",
