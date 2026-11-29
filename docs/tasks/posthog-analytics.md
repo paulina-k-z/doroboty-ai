@@ -19,3 +19,10 @@ Connect the deployed app (https://doroboty-ai-candidate-project-contribution.ver
 - Privacy page (PUB-09) now discloses anonymous cookieless PostHog EU pageviews on the published version.
 - `./scripts/verify` passed under Node 24: formatting, kit check, lint, types, 43 unit tests, packet, build and 39 Chromium journeys (re-run after click capture and private-area exclusion), including the existing "no external requests" journeys (confirms local runs send nothing).
 - Not yet verified: events from the production URL. Needs a deploy of this branch; PostHog project showed `ingested_event: false` before the change.
+
+## Release and production check (2026-11-29)
+
+- Published commit `8e09731` with `vercel deploy --prebuilt --prod` per docs/RELEASE.md: deployment `dpl_9WXqg2Xd7eeDf8Ro3QoEcvxpdhVn` (Ready, production), aliased to the production address. The served bundle contains the PostHog token.
+- On the production address: opened `/#/` and clicked „Zobacz oferty”. The browser sent two batches to `https://eu.i.posthog.com/e/`.
+- PostHog "Default project" (HogQL over the last hour) shows `$pageview` at `/#/` (17:23:52 UTC) and `$autocapture` click with `$el_text` „Zobacz oferty” (17:23:56 UTC).
+- Not checked: the private-area exclusion on production (covered by the local browser journey only); RELEASE_SMOKE_CHECK.md walk-through.
