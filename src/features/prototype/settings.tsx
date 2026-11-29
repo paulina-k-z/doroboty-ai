@@ -129,6 +129,11 @@ export function PrivacyPage() {
           scenariusz, w tym notatki.
         </p>
         <p>
+          Wyjątek: nagranie głosowe przy polach odpowiedzi korzysta z rozpoznawania mowy wbudowanego
+          w przeglądarkę. W Chrome nagranie przetwarza usługa Google. Jeśli nie chcesz tego, wpisz
+          tekst ręcznie.
+        </p>
+        <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane
           witryny w przeglądarce. Hosting może prowadzić własne logi dostępu.
         </p>

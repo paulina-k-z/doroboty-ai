@@ -995,3 +995,27 @@ test("candidate snapshot supports custom CV and long content at desktop and mobi
     record.answer,
   );
 });
+
+test("prototype strip is on public and workspace pages and leads to the privacy note", async ({
+  page,
+}) => {
+  const strip = page.getByRole("complementary", { name: "Informacja o prototypie" });
+  for (const path of ["/#/", "/#/oferty"]) {
+    await page.goto(path);
+    await expect(strip).toContainText("Oferty, firmy i osoby są fikcyjne");
+  }
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/#/oferty");
+  await expect(strip).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Przejdź do treści" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(strip.getByRole("link", { name: "Jak traktujemy dane" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "Prywatność prototypu" })).toBeVisible();
+  await expect(page.getByText("W Chrome nagranie przetwarza usługa Google")).toBeVisible();
+  await page.goto("/#/auth/sign-in?audience=candidate");
+  await page.getByRole("button", { name: "Wejdź jako Anna Kowalska" }).click();
+  await expect(strip).toBeVisible();
+});

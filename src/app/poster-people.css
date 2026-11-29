@@ -120,6 +120,65 @@ footer {
   border-radius: 18px;
   line-height: 1.6;
 }
+/* Full-width strip variant of the notice role: same light pink surface, one ink contour. */
+.prototype-banner {
+  background: #ffe0f7;
+  border-bottom: 1px solid var(--foreground);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* Same content width and gutters as the public header, so the text aligns with the logo. */
+.prototype-banner p {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 40px;
+}
+.prototype-banner strong {
+  font-weight: 600;
+}
+.prototype-banner a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .prototype-banner {
+    font-size: 13px;
+  }
+  .prototype-banner p {
+    padding-inline: 18px;
+  }
+}
+/* Workspace column: align with the topbar gutters (workspace.css 24 / 28 / 20px). */
+.workspace .prototype-banner p {
+  max-width: none;
+  padding-inline: 24px;
+}
+@media (max-width: 900px) {
+  .workspace .prototype-banner p {
+    padding-inline: 28px;
+  }
+}
+@media (max-width: 767px) {
+  .workspace .prototype-banner p {
+    padding-inline: 20px;
+  }
+}
+.error-recovery {
+  max-width: 720px;
+}
+.error-recovery p {
+  margin: 20px 0;
+  line-height: 1.6;
+}
+.error-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .prototype-error,
 .error-message {
   border: 1px solid var(--gui-error);

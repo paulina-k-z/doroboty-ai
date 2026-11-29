@@ -19,6 +19,7 @@ import { BrandMark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { currentPerson } from "./model";
 import { usePrototype } from "./store";
+import { ErrorBoundary } from "./error-boundary";
 import { cn } from "@/lib/utils";
 const navigation = [
   { to: "/oferty", label: "Oferty" },
@@ -26,6 +27,17 @@ const navigation = [
   { to: "/auth/sign-in?audience=employer&next=/app/oferty", label: "Dla firm" },
 ];
 
+/** Persistent disclosure for public visitors: everything here is a fictional teaching scenario. */
+export function PrototypeBanner() {
+  return (
+    <aside className="prototype-banner" aria-label="Informacja o prototypie">
+      <p>
+        <strong>Prototyp edukacyjny.</strong> Oferty, firmy i osoby są fikcyjne.{" "}
+        <Link to="/polityka-prywatnosci">Jak traktujemy dane</Link>
+      </p>
+    </aside>
+  );
+}
 export function Notice({ children }: { children: ReactNode }) {
   return (
     <div role="status" className="prototype-notice">
@@ -110,7 +122,9 @@ export function Shell() {
         </p>
       )}
       <div key={`${state.activePersonId}:${pathname}`}>
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
       </div>
     </>
   );
@@ -126,6 +140,7 @@ export function Shell() {
       >
         Przejdź do treści
       </a>
+      {!workspace && <PrototypeBanner />}
       {workspace ? (
         <div className="app-frame">
           <div className="mobile-header">
@@ -191,6 +206,8 @@ export function Shell() {
             </nav>
           </aside>
           <div className="workspace">
+            {/* Inside the content column: the fixed sidebar would cover a full-width strip. */}
+            <PrototypeBanner />
             <div className="topbar">
               <span>
                 {person.role === "candidate"
